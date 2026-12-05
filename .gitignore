@@ -22,3 +22,35 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local runs (dev servers and clients)
+run/
+runs/
+
+# Bedrock add-on tooling
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Agent workspace and worktrees
+.maestri/
+worktrees/
+
+# OS
+.DS_Store
+
+# Keep the Gradle wrapper jar
+!gradle/wrapper/gradle-wrapper.jar

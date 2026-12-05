@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "minecraft-modding@anthropic-plugin-directory": true,
+    "paper-plugin-dev@anthropic-plugin-directory": true,
+    "headlessmc@anthropic-plugin-directory": true
+  }
+}
