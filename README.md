@@ -37,6 +37,7 @@ EmpireCraft replaces BedrockBridge ("MineBot") for the community.
 | Doc | Content |
 |---|---|
 | [AGENTS.md](AGENTS.md) | Rules for humans and agents working here |
+| [docs/plan.md](docs/plan.md) | Plan and roadmap |
 | [docs/adr/0001-architecture-and-stack.md](docs/adr/0001-architecture-and-stack.md) | Proposed architecture and stack |
 | [docs/empirelink.md](docs/empirelink.md) | EmpireLink requirements, game-side view |
 | [docs/platforms.md](docs/platforms.md) | Platform matrix and how a project picks one |

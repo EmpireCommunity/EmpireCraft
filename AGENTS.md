@@ -60,6 +60,16 @@ Claude Code project plugins: the `minecraft-modding` skills for Forge, NeoForge 
 `paper-plugin-dev` skills for Paper. For Geyser, Floodgate and the Bedrock Script API use their official docs
 (Context7 or the vendors' sites). Say in the PR what was checked.
 
+## Claude Code plugins
+
+Project plugins are listed in `.claude/settings.json` (`enabledPlugins`; the marketplace is in
+`extraKnownMarketplaces`): `minecraft-modding`, `paper-plugin-dev` and `headlessmc` as above, and
+**`discord-dev@discord-development-plugin-cc`, required for every agent working here**. Use its skill
+`discord-game-integration` whenever a piece touches Discord (chat relay, link codes, notices, EmpireLink messages
+that end up on Discord). Its rules R1 to R19 (skill `discord-app-architecture`) apply to anything Discord-facing; a
+recorded owner decision wins on a conflict. Agents never ask for, read, print or write a Discord token. Report plugin
+errors or gaps to the maintainers instead of working around them.
+
 ## Testing
 
 Tests protect behavior. Cover: login and link flows, EmpireLink authentication and reconnection, idempotent delivery,

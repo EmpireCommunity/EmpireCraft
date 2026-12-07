@@ -2,6 +2,15 @@
   "enabledPlugins": {
     "minecraft-modding@anthropic-plugin-directory": true,
     "paper-plugin-dev@anthropic-plugin-directory": true,
-    "headlessmc@anthropic-plugin-directory": true
+    "headlessmc@anthropic-plugin-directory": true,
+    "discord-dev@discord-development-plugin-cc": true
+  },
+  "extraKnownMarketplaces": {
+    "discord-development-plugin-cc": {
+      "source": {
+        "source": "github",
+        "repo": "EmpireCommunity/discord-development-plugin-cc"
+      }
+    }
   }
 }
