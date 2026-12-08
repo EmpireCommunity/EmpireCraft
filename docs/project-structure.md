@@ -27,12 +27,12 @@ docs/            adr/, empirelink.md, platforms.md, features.md, project-structu
 - Integration: HeadlessMC starts a headless client and server per loader, against the fake EmpireLink server, to check
   that the mod loads, connects, holds a player until login and applies a delivery once.
 - The Bedrock add-on is tested with unit tests plus a BDS run.
-- CI runs unit tests first; integration runs are heavier. Versions of HeadlessMC and Minecraft: to verify in P2.
+- CI runs unit tests first; integration runs are heavier. Versions of HeadlessMC and Minecraft: to verify at the scaffold.
 
 ## Release to Modrinth
 
 - Published only from an approved release, with the owner's OK each time; never from a branch build.
-- One Modrinth project per piece or one with several files: to decide in P2.
+- One Modrinth project per piece or one with several files: to decide before the first release.
 - Each file states loader and Minecraft versions; the CHANGELOG is the release note source.
 - Publishing credentials live in the CI secret store, never in the repository.
 

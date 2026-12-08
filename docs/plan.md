@@ -42,6 +42,18 @@ here.
 | T-60 | Benefit delivery and rank changes | High | Delivery in the server pieces |
 | T-65 | Item kit delivery for the coin exchange | High | Delivery in the server pieces |
 
+## Build hardening (prerequisite of T-46)
+
+In place with the first build files, before anything is released:
+
+| Area | Requirement |
+|---|---|
+| Gradle | wrapper validated in CI; dependency verification (checksums, signatures where available) and dependency locking; no dynamic or `SNAPSHOT` versions; Gradle plugins pinned |
+| Repositories | each dependency group resolved from one declared repository (`exclusiveContent`); no `mavenLocal` |
+| Toolchain and CI | JDK pinned by version and distribution; actions pinned by commit SHA; Gradle cache read-only outside `main` and off in the release job |
+| Test tools | headless game runs in a job without secrets, tool versions pinned |
+| Release | only from a tag; build and publish are separate jobs; reproducible build and attestation of the jars; the publishing token has the minimum scope and lives in a protected environment, used only with the maintainer's OK; any signing key stays outside the common CI; two-factor on the publishing account |
+
 ## Order
 
 T-20 and T-42 first; then the owner accepts ADR-0001 (AGENTS.md allows no build files, code or CI before that) and

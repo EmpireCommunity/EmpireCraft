@@ -17,8 +17,10 @@ Bedrock players linked once by a one-time code (Xbox-authenticated, no password)
 
 ## Decision (proposed)
 
-1. **Language and build:** Java 21 and Gradle for mods and the plugin; TypeScript for the Bedrock add-on.
-   Versions of Java, Gradle, loaders and Minecraft: **to verify in P2 with current docs**.
+1. **Language and build:** Java and Gradle for mods and the plugin; TypeScript for the Bedrock add-on. The Java
+   version follows the target platform (Java 25 for Minecraft 26.3, checked 2026-12-07); `common` compiles for the
+   lowest version that the supported platforms require. Versions of Gradle, loaders and later Minecraft targets are
+   **verified with current docs** when used ([platforms](../platforms.md)).
 2. **Shared core:** a loader-independent `common` module holds EmpireLink client, message model, reconnect and queue,
    login state machine, link-code logic and delivery bookkeeping. It has no Minecraft dependency, so it is
    unit-testable without a game.
@@ -40,7 +42,7 @@ Bedrock players linked once by a one-time code (Xbox-authenticated, no password)
 
 **Recommendation: C**, with `common` kept free of Minecraft types so the duplicated part stays small. Start with the
 platform of the first community project only. Reconsider B if several Minecraft versions must be supported from the
-same code. All claims about these tools are **to verify in P2**.
+same code. All claims about these tools are **to verify at the scaffold**.
 
 ### Supported Minecraft versions
 
@@ -54,6 +56,8 @@ limited to what the loaders and Geyser/Floodgate support at that time.
 - The TypeScript add-on duplicates the protocol client; keep a shared message specification in `docs/empirelink.md`
   and test both against the same fake bot.
 - GPL-3.0 applies: all dependencies must be compatible.
-- Open questions for P2: Minecraft versions of the first project; whether a Velocity or proxy module is needed;
-  how the client mod stores its device key per operating system; Modrinth project layout (one project or one per
-  piece).
+- Open questions, each with the point where it must be answered ([plan](../plan.md)):
+  - whether a Velocity or proxy module is needed: before the Paper plugin (T-52);
+  - how the client mod stores its device key per operating system: before the client mod (T-51);
+  - Modrinth project layout (one project or one per piece): before the first release
+    ([project structure](../project-structure.md#release-to-modrinth)).
