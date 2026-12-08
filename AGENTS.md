@@ -64,7 +64,8 @@ Claude Code project plugins: the `minecraft-modding` skills for Forge, NeoForge 
 
 Project plugins are listed in `.claude/settings.json` (`enabledPlugins`; the marketplace is in
 `extraKnownMarketplaces`): `minecraft-modding`, `paper-plugin-dev` and `headlessmc` as above, and
-**`discord-dev@discord-development-plugin-cc`, required for every agent working here**. Use its skill
+**`discord-dev@discord-development-plugin-cc`, required for every agent that loads Claude Code plugins**; other
+agents read the same skills and rules in the plugin's public repository (`EmpireCommunity/discord-development-plugin-cc`). Use its skill
 `discord-game-integration` whenever a piece touches Discord (chat relay, link codes, notices, EmpireLink messages
 that end up on Discord). Its rules R1 to R19 (skill `discord-app-architecture`) apply to anything Discord-facing; a
 recorded owner decision wins on a conflict. Agents never ask for, read, print or write a Discord token. Report plugin

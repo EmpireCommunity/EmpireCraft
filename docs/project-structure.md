@@ -45,4 +45,4 @@ Set in `.claude/settings.json`.
 | `minecraft-modding` | Forge, NeoForge and Fabric modding skills: check loader APIs before assuming |
 | `paper-plugin-dev` | Paper plugin development skills: check Paper APIs before assuming |
 | `headlessmc` | Run and test Minecraft clients and servers headless |
-| `discord-dev` | Required for every agent: skill `discord-game-integration` for anything that reaches Discord; rules R1 to R19 for Discord-facing code |
+| `discord-dev` | Required for every agent that loads Claude Code plugins (others read the plugin's public repository): skill `discord-game-integration` for anything that reaches Discord; rules R1 to R19 for Discord-facing code |

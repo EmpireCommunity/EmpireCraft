@@ -8,12 +8,12 @@ here.
 
 - **First platform: NeoForge on Minecraft Java 26.3** (Java 25), for a modpack season: server mod first, client mod
   with device-key login next. Paper with Geyser and Floodgate follows. Versions are pinned and reviewed at every
-  Minecraft or loader release, and recorded in [platforms.md](platforms.md).
+  Minecraft or loader release; recording the selected versions in [platforms.md](platforms.md) is part of T-20.
 - **Multi-loader approach: option C** of [ADR-0001](adr/0001-architecture-and-stack.md): a `common` module without
   Minecraft types plus a thin adapter per loader. Fabric, Forge and the Bedrock add-on are built when a community
   project needs them.
-- **The EmpireLink wire specification is public here** (`docs/contracts/empirelink.md`): messages, JSON schemas and
-  test vectors. Every piece and the bot test against the same vectors. Server-side authorization, limits and
+- **The EmpireLink wire specification will be public here**: T-42 creates `docs/contracts/empirelink.md` with the
+  messages, JSON schemas and test vectors. Every piece and the bot test against the same vectors. Server-side authorization, limits and
   deployment addresses are not part of the public specification.
 - **Gates.** Every High-risk area (see [AGENTS.md](../AGENTS.md)) gets a short contract and a threat model **before its
   code**; threat models stay out of public text. High-risk work gets architecture, tests and security reviews on the
@@ -25,7 +25,7 @@ here.
 | Phase | Goal | Features | Depends on | Done when |
 |---|---|---|---|---|
 | **F3 games** | Server mod for NeoForge: EmpireLink connection, account link by one-time code, whitelist synced with Discord, chat relay, staff commands, player lookups | 82, 84, 85, 87, 91, 92 | EmpireLink contract and its threat model | A community NeoForge server is linked and passes integration runs against the fake bot; the server stays in online mode until F4 |
-| **F4 login** | Client mod with device-key login and login hold; Paper plugin with the password dialog, hybrid online check and Bedrock players through Floodgate; look inside the game; transfer between servers | 83, 86, 93 | F3; login contract and its threat model | Every login path tested on NeoForge and Paper |
+| **F4 login** | Client mod with device-key login and login hold; Paper plugin with the password dialog, hybrid online check and Bedrock players through Floodgate; look inside the game; transfer between servers | 83, 86, 93 | F3; login contract and its threat model | Every login path tested on NeoForge and Paper; look inside the game (83) and transfer between servers (86) tested end to end |
 | **F6 supporters** | Apply the in-game rank and benefit changes the bot pushes; deliver benefits at most once with acknowledgement | 94, 95 | F3; delivery rules in the EmpireLink contract | Delivery tested across reconnects and restarts |
 | **F7 economy** | Deliver item kits from the coin exchange | 50 | F6 | Delivery idempotent and acknowledged |
 
@@ -37,14 +37,15 @@ here.
 | T-42 | EmpireLink contract: wire spec, JSON schemas, test vectors, version negotiation, delivery rules | High | `docs/contracts/empirelink.md` |
 | T-46 | Scaffold (after the EmpireLink threat model): Gradle, `common`, NeoForge 26.3 server mod, fake EmpireLink bot built from the vectors, loader integration runs (mc-runtime-test or HeadlessMC), CI with pinned actions and dependency licenses recorded | High | Repository that builds and tests |
 | T-47 | NeoForge server features: EmpireLink client, link code, whitelist, chat relay, staff commands, lookups | High | Server mod |
-| T-51 | NeoForge client mod: device key and login hold | High | Client mod |
-| T-52 | Paper plugin: password dialog, hybrid online check, Bedrock players through Floodgate | High | Paper plugin |
+| T-51 | NeoForge client mod: device key and login hold; NeoForge server side of look inside the game (83) and transfer (86) | High | Client mod, server mod |
+| T-52 | Paper plugin: password dialog, hybrid online check, Bedrock players through Floodgate; look inside the game (83) and transfer (86) | High | Paper plugin |
 | T-60 | Benefit delivery and rank changes | High | Delivery in the server pieces |
 | T-65 | Item kit delivery for the coin exchange | High | Delivery in the server pieces |
 
 ## Order
 
-T-20 and T-42 first, then T-46 and T-47 (F3). F4 follows F3 (T-51, then T-52). The F6 and F7 deliveries come when the
+T-20 and T-42 first; then the owner accepts ADR-0001 (AGENTS.md allows no build files, code or CI before that) and
+the ADR is updated to accepted; then T-46 and T-47 (F3). F4 follows F3 (T-51, then T-52). The F6 and F7 deliveries come when the
 bot side is ready.
 
 ## Backlog (on demand)
