@@ -56,6 +56,8 @@ limited to what the loaders and Geyser/Floodgate support at that time.
 - The TypeScript add-on duplicates the protocol client; keep a shared message specification in `docs/empirelink.md`
   and test both against the same fake bot.
 - GPL-3.0 applies: all dependencies must be compatible.
-- Open questions for P2: Minecraft versions of the first project; whether a Velocity or proxy module is needed;
-  how the client mod stores its device key per operating system; Modrinth project layout (one project or one per
-  piece).
+- Open questions, each with the point where it must be answered ([plan](../plan.md)):
+  - whether a Velocity or proxy module is needed: before the Paper plugin (T-52);
+  - how the client mod stores its device key per operating system: before the client mod (T-51);
+  - Modrinth project layout (one project or one per piece): before the first release
+    ([project structure](../project-structure.md#release-to-modrinth)).
