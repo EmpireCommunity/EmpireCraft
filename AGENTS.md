@@ -47,7 +47,8 @@ as High and tell the owner.
 
 ## Stack rules (proposed in ADR-0001; not accepted yet)
 
-- Java 21 and Gradle for the mods and the Paper plugin; TypeScript for the Bedrock add-on (Script API).
+- Java and Gradle for the mods and the Paper plugin (Java 25 for the first target, Minecraft 26.3); TypeScript for the
+  Bedrock add-on (Script API).
 - Exact Minecraft, loader, Java and tool versions are **to verify with current docs** before use, never guessed.
 - Until the ADR is accepted and the scaffold task starts: no build files, no code, no CI.
 - Commit the Gradle wrapper and lockfiles; check license and maintenance before adding a dependency.

@@ -9,8 +9,10 @@ with EmpireBot**. This page says what the game side needs, not how bytes look. N
 - Each community server has **its own credential**, tied to that server. The bot cannot trust the network source, so
   the credential is the identity. The credential is read from a local config file or environment value that ships as a
   placeholder; it is never in the repository.
-- The bot decides what each credential may do. The game side never declares its own permissions. Servers run by
-  community members get a reduced set of message types.
+- Only community servers get a credential: the official ones and community servers whose management was handed to
+  members, and both are served in full. Servers that members create for themselves, with their own resource quota, are
+  **not served**: they get no credential and there is no reduced mode.
+- The bot decides what each credential may do. The game side never declares its own permissions.
 - The connection is long-lived and bidirectional.
 - The Bedrock add-on and the Java side use the same message set.
 

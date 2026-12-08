@@ -6,6 +6,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
+- Only community servers are served: servers that members create for themselves get no credential and there is no
+  reduced mode (EmpireLink requirements and platform notes).
+- First target recorded in the platform notes (NeoForge 26.3, then Paper with Geyser and Floodgate); the Java version
+  follows the target instead of a fixed Java 21.
 - License changed from MIT to GPL-3.0.
 
 ### Added

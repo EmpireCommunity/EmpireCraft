@@ -2,6 +2,15 @@
 
 Status: proposed. Minecraft versions are chosen per community project and recorded here when a project asks.
 
+## Chosen targets
+
+| Order | Platform and version | Note |
+|---|---|---|
+| First | **NeoForge 26.3** (modpack): server mod first, then the client mod | Owner decision; needs Java 25 (checked 2026-12-07) |
+| Next | Paper with Geyser and Floodgate | Version pinned when the work starts |
+
+Versions are pinned and reviewed at each release.
+
 ## Matrix
 
 | Platform | Piece | Side | Login method | Features |
@@ -18,7 +27,8 @@ Status: proposed. Minecraft versions are chosen per community project and record
 - Player identity: Java players by UUID; Bedrock via Floodgate carry their Xbox identity inside the UUID.
 - A mod season can require the client mod in the modpack so every player logs in by device key. A plugin season relies
   on the server plugin only. There is always one plugin or one mod.
-- Servers run by community members get a reduced feature set (no benefit delivery, no staff permission sync).
+- EmpireCraft pieces work with the bot only on community servers, including those whose management was handed to
+  members. Servers that members create for themselves are not served: no credential and no reduced mode.
 - Servers without any EmpireCraft piece fall back to Discord approval (a bot-side feature, not part of this repo).
 
 ## How a community project picks its platform
@@ -27,4 +37,4 @@ Status: proposed. Minecraft versions are chosen per community project and record
 2. Pick the matching piece from the matrix and the loader (Fabric, Forge or NeoForge) the modpack uses.
 3. Need Bedrock players on a Java server: use Paper with Geyser and Floodgate.
 4. Pick the Minecraft version; check that the loader, Geyser and Floodgate support it (verify with current docs).
-5. Record the choice in this file and give the server its own EmpireLink credential.
+5. Record the choice in this file and give the community server its own EmpireLink credential.
