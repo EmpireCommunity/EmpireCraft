@@ -14,6 +14,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
+- Build hardening requirements as a prerequisite of the scaffold (`docs/plan.md`).
 - Plan and roadmap (`docs/plan.md`): NeoForge 26.3 first, Paper next.
 - Required Claude Code plugin `discord-dev` (project settings, marketplace, rules in `AGENTS.md`).
 - Project documentation: README, AGENTS.md, ADR-0001 (proposed architecture and stack), EmpireLink requirements,
