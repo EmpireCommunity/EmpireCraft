@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
+- Plan and roadmap (`docs/plan.md`): NeoForge 26.3 first, Paper next.
+- Required Claude Code plugin `discord-dev` (project settings, marketplace, rules in `AGENTS.md`).
 - Project documentation: README, AGENTS.md, ADR-0001 (proposed architecture and stack), EmpireLink requirements,
   platform matrix, feature map and proposed project structure.
 - Project editor, line-ending and ignore settings; Claude Code project plugins.
