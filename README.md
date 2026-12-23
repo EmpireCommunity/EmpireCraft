@@ -5,7 +5,7 @@ EmpireCraft connects game servers and players to the bot: in-game login, account
 tools, player lookups, transfers between servers and delivery of benefits and items.
 
 **Status: planning.** This repository holds documentation only. There is no code, build or release yet. The
-development plan is made in the next project phase.
+development plan is approved: see [docs/plan.md](docs/plan.md).
 
 ## Three pieces
 
