@@ -1,4 +1,4 @@
-package org.empirecommunity.empirecraft.adapter.fabric;
+package org.empirecommunity.empirecraft.adapter.fabric.v1_20_1;
 
 import net.fabricmc.api.ModInitializer;
 import org.empirecommunity.empirecraft.core.EmpireCraft;

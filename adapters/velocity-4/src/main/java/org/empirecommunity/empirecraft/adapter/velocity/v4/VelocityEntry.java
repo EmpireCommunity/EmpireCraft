@@ -1,4 +1,4 @@
-package org.empirecommunity.empirecraft.adapter.velocity;
+package org.empirecommunity.empirecraft.adapter.velocity.v4;
 
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;

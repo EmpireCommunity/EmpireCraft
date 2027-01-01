@@ -3,9 +3,12 @@ repositories {
     forRepository { maven("https://repo.papermc.io/repository/maven-public/") { name = "PaperMC" } }
     filter {
       includeGroupAndSubgroups("io.papermc")
-      includeGroup("com.mojang")
       includeGroup("net.md-5")
     }
+  }
+  exclusiveContent {
+    forRepository { maven("https://libraries.minecraft.net/") { name = "Mojang" } }
+    filter { includeGroup("com.mojang") }
   }
   mavenCentral()
 }

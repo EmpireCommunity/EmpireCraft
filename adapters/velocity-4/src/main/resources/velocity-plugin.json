@@ -2,5 +2,5 @@
   "id": "empirecraft",
   "name": "EmpireCraft",
   "version": "${version}",
-  "main": "org.empirecommunity.empirecraft.adapter.velocity.VelocityEntry"
+  "main": "org.empirecommunity.empirecraft.adapter.velocity.v4.VelocityEntry"
 }

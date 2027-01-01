@@ -1,11 +1,25 @@
 plugins { id("net.fabricmc.fabric-loom-remap") }
 
+// Loom adds its repositories itself. Each one is limited to its own groups; Maven Central serves the rest.
 repositories {
   exclusiveContent {
-    forRepository { maven("https://maven.fabricmc.net/") { name = "Fabric" } }
+    forRepositories(getByName("LoomGlobalMinecraft"), getByName("LoomLocalMinecraft"))
+    filter {
+      includeGroup("net.minecraft")
+      includeGroup("loom")
+    }
+  }
+  exclusiveContent {
+    forRepositories(getByName("Fabric"))
     filter { includeGroupAndSubgroups("net.fabricmc") }
   }
-  mavenCentral()
+  exclusiveContent {
+    forRepositories(getByName("Mojang"))
+    filter {
+      includeGroup("com.mojang")
+      includeGroup("ca.weblite")
+    }
+  }
 }
 
 dependencies {

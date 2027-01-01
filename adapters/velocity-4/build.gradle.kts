@@ -6,6 +6,10 @@ repositories {
       includeGroupAndSubgroups("io.papermc")
     }
   }
+  exclusiveContent {
+    forRepository { maven("https://libraries.minecraft.net/") { name = "Mojang" } }
+    filter { includeGroup("com.mojang") }
+  }
   mavenCentral()
 }
 

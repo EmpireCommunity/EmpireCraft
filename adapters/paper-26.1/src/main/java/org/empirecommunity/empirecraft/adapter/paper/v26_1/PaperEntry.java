@@ -1,4 +1,4 @@
-package org.empirecommunity.empirecraft.adapter.paper;
+package org.empirecommunity.empirecraft.adapter.paper.v26_1;
 
 import org.bukkit.plugin.java.JavaPlugin;
 import org.empirecommunity.empirecraft.core.EmpireCraft;
