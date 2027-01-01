@@ -1,0 +1,4 @@
+name: EmpireCraft
+version: '${version}'
+main: org.empirecommunity.empirecraft.adapter.paper.PaperEntry
+api-version: '26.1'
