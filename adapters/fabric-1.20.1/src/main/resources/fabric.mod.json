@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "empirecraft",
+  "id": "${modId}",
   "version": "${version}",
-  "name": "EmpireCraft",
-  "license": "GPL-3.0-only",
+  "name": "${modName}",
+  "license": "${modLicense}",
   "environment": "*",
   "entrypoints": {
     "main": ["org.empirecommunity.empirecraft.adapter.fabric.v1_20_1.FabricEntry"]

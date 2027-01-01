@@ -37,3 +37,11 @@ val checkCoreBoundary = tasks.register("checkCoreBoundary") {
 }
 
 tasks.check { dependsOn(compileForNewerJava, checkCoreBoundary) }
+
+// The classes for each Java, for the bundle.
+listOf(17 to tasks.compileJava, 21 to compileForNewerJava[0], 25 to compileForNewerJava[1]).forEach { (java, compile) ->
+  configurations.create("classes$java") {
+    isCanBeResolved = false
+    outgoing.artifact(compile.flatMap { it.destinationDirectory }) { builtBy(compile) }
+  }
+}

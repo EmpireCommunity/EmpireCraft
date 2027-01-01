@@ -30,9 +30,3 @@ dependencies {
 }
 
 tasks.compileJava { options.release = 17 }
-
-tasks.processResources {
-  val version = project.version.toString()
-  inputs.property("version", version)
-  filesMatching("fabric.mod.json") { expand("version" to version) }
-}

@@ -26,6 +26,12 @@ jobs:
           distribution: temurin
           java-version: "25.0.5+100000002.0.LTS"
       - run: ./gradlew build --no-daemon --console=plain
+      - name: The same commit gives the same files
+        shell: bash
+        run: |
+          cp -r bundle/build/libs "$RUNNER_TEMP/first"
+          ./gradlew clean :bundle:assemble --no-daemon --no-build-cache --console=plain
+          for jar in "$RUNNER_TEMP"/first/*.jar; do cmp "$jar" "bundle/build/libs/$(basename "$jar")"; done
       # This cache holds only Minecraft files. A folder in it is a tool that NeoForge downloaded outside Gradle's checksums.
       - shell: bash
         run: |

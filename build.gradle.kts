@@ -37,6 +37,15 @@ configure(subprojects.filter { it.buildFile.exists() }) {
     options.compilerArgs.addAll(listOf("-Xlint:all,-processing,-classfile", "-Werror"))
   }
 
+  // The descriptor of each platform takes these from one place.
+  val descriptor = listOf("modId", "modName", "modLicense", "version").associateWith { providers.gradleProperty(it).get() }
+  tasks.withType<ProcessResources>().configureEach {
+    inputs.properties(descriptor)
+    filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "plugin.yml", "velocity-plugin.json")) {
+      expand(descriptor)
+    }
+  }
+
   tasks.withType<AbstractArchiveTask>().configureEach {
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true

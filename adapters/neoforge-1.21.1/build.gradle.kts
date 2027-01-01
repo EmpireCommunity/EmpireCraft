@@ -55,9 +55,3 @@ dependencies {
 }
 
 tasks.compileJava { options.release = 21 }
-
-tasks.processResources {
-  val version = project.version.toString()
-  inputs.property("version", version)
-  filesMatching("META-INF/neoforge.mods.toml") { expand("version" to version) }
-}

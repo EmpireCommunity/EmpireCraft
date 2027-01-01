@@ -22,9 +22,3 @@ dependencies {
 }
 
 tasks.named<JavaCompile>("compileJava") { options.release = 25 }
-
-tasks.named<ProcessResources>("processResources") {
-  val version = project.version.toString()
-  inputs.property("version", version)
-  filesMatching("velocity-plugin.json") { expand("version" to version) }
-}

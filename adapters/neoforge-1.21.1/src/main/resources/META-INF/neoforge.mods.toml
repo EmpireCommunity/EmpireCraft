@@ -1,13 +1,13 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
-license = "GPL-3.0-only"
+license = "${modLicense}"
 
 [[mods]]
-modId = "empirecraft"
+modId = "${modId}"
 version = "${version}"
-displayName = "EmpireCraft"
+displayName = "${modName}"
 
-[[dependencies.empirecraft]]
+[[dependencies.${modId}]]
 modId = "minecraft"
 type = "required"
 versionRange = "[1.21.1]"
