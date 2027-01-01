@@ -46,11 +46,11 @@ The server side is enough on every platform (GR-34). **Today only the login chan
 |---|---|---|
 | Player entering | nothing to type, after the first code | game password in the dialog where there is one; otherwise a code typed in Discord at each login |
 | Bot away | a registered device still enters, within the limits of GR-51 to GR-53 | waits for the bot |
-| Staff entering | registered device and the code of 12 hours | cannot, by GR-36: staff add the `.jar` to their own game |
+| Staff entering | registered device, and a code typed in Discord every 12 hours | a code typed in Discord at every entry; never a password (GR-36) |
 | Chat, commands, whitelist, lookup, transfer, ranks and delivery | the same | the same |
 
 Bedrock players, and paid accounts behind Velocity, have their own way in and do not need the client mod. Where the platform cannot talk to
-the client mod (notes 4 and 5), everyone enters as in the second column.
+the client mod (notes 4 and 5), everyone enters as in the last column.
 
 ## Proxies, Folia and hybrids
 

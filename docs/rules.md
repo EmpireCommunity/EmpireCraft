@@ -53,7 +53,7 @@ confirm it.
 | GR-34 | The server side alone always works, on every platform. The client mod is optional, always: an extra that makes login need nothing typed. We put it in our own modpacks when we can; a downloaded modpack may not have it | decided |
 | GR-41 | A server with EmpireCraft never refuses a client for not having it, and asks nothing of a plain client: no item, block, registry entry or required channel. Where the loader compares mod lists (Forge, NeoForge), EmpireCraft is set to accept its absence, on both sides | decided |
 | GR-35 | Every platform accepts paid and unpaid accounts. Only one thing is limited to Velocity: a paid account already linked entering with nothing to type **and** without the client mod, verified by Mojang. With the client mod it enters by device key, also with nothing to type, on any platform that can. The cost: a stranger who tries the name learns that it belongs to a paid account | decided |
-| GR-36 | Staff enter with a registered device plus a code typed in Discord, valid for 12 hours. Staff never enter with a password | decided |
+| GR-36 | With the client mod, staff enter with a registered device plus a code typed in Discord, valid for 12 hours. Without it, with a one-time code typed in Discord at every entry. Staff never enter with a password | decided |
 | GR-37 | The device key is kept in the player's user folder, outside the modpack, and never leaves the computer. Only its public half is sent | decided |
 | GR-38 | At most 5 devices per person, each removable from Discord. The limit is checked by the bot | decided, default |
 | GR-39 | After repeated failures the bot suspends the name for some time and warns the staff. The game side only obeys the answer and the waiting time in it | decided, default |

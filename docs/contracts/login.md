@@ -85,8 +85,8 @@ after being sent.
 The bot sends `code` and `expires_at`, 10 minutes ahead. The game side shows it with `code_hint`, where to type it and until when.
 Nothing goes back from the game: the player types it in Discord.
 
-- Used for a new computer, a plain client without the dialog, staff every 12 hours on a registered computer, and a name not linked
-  yet.
+- Used for a new computer, a plain client without the dialog, a name not linked yet, and staff: every 12 hours on a registered
+  computer, and at every entry without the client mod. The bot never asks staff for `password`, whatever `ways` says.
 - **It is accepted only from the member who owns the name, or who is linking a free one.**
 - **Each attempt has its own code, and the code only approves who was shown it:** that attempt, while it waits. After a
   disconnection, the same key if there is a client mod; without one, the next entry with the same name, server and `ip`, once,
