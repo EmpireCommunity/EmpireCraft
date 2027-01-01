@@ -175,7 +175,7 @@ game side both are the same delivery: an id, a player and a list of items, permi
 - All or nothing: an item that does not exist fails the whole delivery.
 - Never says anything about money (GR-75).
 
-Tests: `95.1` same id twice: one delivery · `95.2` server killed in the middle: after starting, one delivery in total ·
+Tests: `95.1` same id twice: one delivery · `95.2` server killed in the middle: never two deliveries; if it cannot know whether the first one happened, it answers `interrupted` and staff decide ·
 `95.3` full inventory: pending, then delivered · `95.4` unknown item: fails whole, with the reason · `95.5` offline
 player: receives on entering · `95.6` refused with login off.
 

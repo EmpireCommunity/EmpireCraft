@@ -82,7 +82,7 @@ not a new release; or **proposed**, still waiting for a decision.
 
 | Id | Rule | State |
 |---|---|---|
-| GR-70 | A staff command arrives from the bot with the staff member's identity, already authorized there. The game side checks that the message type is allowed for this connection and that every field is valid, runs it and returns the result | decided |
+| GR-70 | A staff command arrives already authorized by the bot, with a reference to who gave it. The reference goes to the server's log and is never shown to players. The game side checks that the message type is allowed for this connection and that every field is valid, runs it and returns the result | decided |
 | GR-71 | Parameters are typed values, never pieces of text put together into a command line. The free command has its own message and its own permission | decided |
 | GR-72 | Each delivery has a unique id and is applied at most once, also after a crash or a restart. The ids already applied are kept on disk | decided |
 | GR-73 | Every delivery is answered: applied, or failed with a reason from the list in the contract. If the player is offline, it waits in the bot | decided |
