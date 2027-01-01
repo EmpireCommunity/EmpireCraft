@@ -3,7 +3,7 @@
 ## What this is
 
 EmpireCommunity is a free gaming community that runs its own game servers and lives on Discord. **EmpireBot** is its
-Discord bot: it knows who each member is, who is staff and who may enter. **EmpireCraft** is the Minecraft half: one
+Discord bot: it knows who each member is, who is staff and who may enter. **EmpireCraft** is the Minecraft half: a
 `.jar` that a server owner drops into `mods` or `plugins`, and that connects that server to the bot.
 
 The two talk over **EmpireLink**, a small protocol whose [contract](contracts/empirelink.md) is the border between them.
@@ -11,10 +11,10 @@ The EmpireBot side is built by the EmpireBot team. Everything inside the `.jar` 
 
 ## What we want
 
-1. **One file for everyone.** The same `.jar` runs on every loader, server, proxy and version in the
-   [roadmap](../ROADMAP.md), works out where it is and runs only the code for that place.
-2. **Enter without effort, and without impostors.** A member with our mod enters with nothing to type. Nobody enters with
-   the name of someone else, even on a server that accepts unpaid accounts.
+1. **One source, one file per Java version.** Each file runs on every loader, server and proxy of its Minecraft versions
+   ([ADR-0001](adr/0001-architecture-and-stack.md)), works out where it is and runs only the code for that place.
+2. **Enter without effort, and without impostors.** A member with our mod enters with nothing to type. **Every platform accepts paid and unpaid
+   accounts**, and nobody enters with the name of someone else.
 3. **Discord and the game are one place.** Chat goes both ways, staff act from Discord, and leaving the community ends
    access everywhere.
 4. **Value arrives once.** A benefit or an item reaches the player exactly as sent, never twice.
@@ -24,7 +24,7 @@ The EmpireBot side is built by the EmpireBot team. Everything inside the `.jar` 
 ## What we do not want
 
 - A login that lets the client into the world first and hides it afterwards ([GR-20](rules.md)).
-- A different `.jar` for each platform, or a feature that fails in silence where the platform cannot do it.
+- A different `.jar` for each loader or server, or a feature that fails in silence where the platform cannot do it.
 - A dependency on another login mod, a panel, or RCON.
 - Server status pages, join and leave history, or any record of what players write.
 

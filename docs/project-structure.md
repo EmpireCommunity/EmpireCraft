@@ -5,10 +5,10 @@ them are the developer's choice; the borders between them are not.
 
 | Folder | Holds | May depend on |
 |---|---|---|
-| `core/` | settings, texts, queue, EmpireLink client, rules of login, link, delivery and commands | Java 8 and its own relocated libraries |
+| `core/` | settings, texts, queue, EmpireLink client, rules of login, link, delivery and commands | Java 17 and its own relocated libraries |
 | `families/` | code for mods, plugins, proxies, hybrids, the client mod, or a range of versions | `core` and an API common to the family |
 | `adapters/` | one module per platform and version | its platform, `families`, `core` |
-| `bundle/` | joins everything in the published `.jar` | all |
+| `bundle/` | joins everything in the published files, one per Java version | all |
 | `testing/` | fake bot, and the runs that start real servers and clients | the published `.jar` |
 | `docs/` | goals, rules, features, platforms, contracts, decisions | |
 
@@ -31,7 +31,7 @@ Needed from the first build file, before anything is published:
 - Gradle wrapper checked in CI; dependencies locked and with checksums; no dynamic or `SNAPSHOT` versions.
 - Each dependency group comes from one declared repository. No `mavenLocal`.
 - Actions pinned by full commit SHA, with `contents: read`. Runs that start a game have no secrets.
-- The same commit gives the same `.jar`, byte by byte.
+- The same commit gives the same files, byte by byte.
 - **Releases:** only from a tag, with the owner's OK each time. Building and publishing are separate jobs, the published
   file carries an attestation, and the CHANGELOG is the text of the release.
-- File name: `empirecraft-<version>.jar`.
+- File name: `empirecraft-<version>-java<17, 21, 25 or 8>.jar`.

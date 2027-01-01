@@ -135,7 +135,7 @@ and who has no registered computer are not in it.
 
 ## 5. Between the client mod and the server
 
-Both are the same `.jar`, so the format is the developer's choice. It must:
+Both use the same `.jar`, so the format is the developer's choice. It must:
 
 - work in the phase before the world, in each version that can, and stay silent on servers without EmpireCraft;
 - accept nothing bigger or later than expected, and treat everything from the other side as false until checked;

@@ -2,10 +2,21 @@
 
 Checklist de desenvolvimento e suporte filtrado pela **compatibilidade real** de cada plataforma, incluindo as **versões dos loaders/servidores** (focando nas mais recentes e mais estáveis).
 
-O EmpireCraft é **um único arquivo `.jar`** para tudo o que está nesta página. Dentro dele vão o código compartilhado e o
-código de cada plataforma; ao iniciar, ele identifica o loader e a versão e executa só o código certo.
+O EmpireCraft tem **um único código e um arquivo `.jar` por versão do Java**, para aproveitar o desempenho de cada uma. Cada arquivo
+serve a todos os loaders, servidores e proxies da sua linha: ao iniciar, ele identifica onde está e executa só o código certo.
 
-**Como usar:** a ordem é A, depois B, depois C. Marque uma caixa no mesmo PR que a conclui. O que cada funcionalidade faz
+| Arquivo | Minecraft |
+|---|---|
+| `java17` | `1.20.1` a `1.20.4` |
+| `java21` | `1.20.5` a `1.21.11` |
+| `java25` | `26.1` em diante |
+| `java8` *(por último)* | `1.7.10`, `1.12.2` e `1.16.5` |
+
+O jogador usa o mesmo arquivo do servidor. O proxy usa o arquivo do Java em que ele roda.
+
+**Contas originais e piratas** entram em todas as plataformas.
+
+**Como usar:** a ordem é A, B, C e, no fim, D. Marque uma caixa no mesmo PR que a conclui. O que cada funcionalidade faz
 está em [docs/features.md](docs/features.md); o que cada plataforma consegue fazer, em [docs/platforms.md](docs/platforms.md).
 
 ---
@@ -13,12 +24,12 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 ## Etapas
 
 ### A. Compartilhado por todos
-> O núcleo, em Java 8 e sem nenhuma classe do Minecraft, usado por todas as plataformas. Nesta etapa cada adaptador faz só
+> O núcleo, a partir do Java 17 e sem nenhuma classe do Minecraft, usado por todas as plataformas. Nesta etapa cada adaptador faz só
 > o mínimo para provar que o núcleo inicia ali.
 * [ ] **A1** Projeto que compila: núcleo, um módulo por adaptador, testes e CI
-* [ ] **A2** Junção de tudo em um único `.jar`, sem ferramenta que coloque código de outra licença dentro dele
+* [ ] **A2** Um `.jar` por versão do Java (17, 21 e 25), cada um com todas as suas plataformas, sem ferramenta que coloque código de outra licença dentro dele
 * [ ] **A3** Detecção de loader, servidor e versão, com uma única inicialização, inclusive em servidor híbrido
-* [ ] **A4** Prova de que o mesmo `.jar` inicia em uma plataforma de cada família, da mais antiga à mais nova
+* [ ] **A4** Prova de que os arquivos iniciam em uma plataforma de cada família, da `1.20.1` à `26.4.1`
 * [ ] **A5** Configuração, idiomas (pt-BR e inglês) e log sem dado sensível
 * [ ] **A6** Ciclo de vida: iniciar, parar, tarefas fora da thread principal do jogo
 * [ ] **A7** Conexão com o bot: fila, reconexão e espera, contra uma interface e um bot falso
@@ -37,6 +48,12 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 ### C. Uma versão de cada vez
 > O desenvolvedor escolhe por qual versão começar e a ordem das próximas. Uma caixa das listas abaixo só é marcada quando
 > o `.jar` publicado inicia naquela versão no CI e as funcionalidades que a plataforma permite passam nos testes de aceite.
+> As caixas da `1.7.10`, da `1.12.2` e da `1.16.5` ficam para a etapa D.
+
+### D. Por último: o arquivo do Java 8
+> Só depois de todo o resto.
+* [ ] Núcleo e junção para o Java 8
+* [ ] Prova de que o arquivo inicia na `1.7.10`, na `1.12.2` e na `1.16.5`
 
 ---
 
@@ -178,6 +195,20 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 * [ ] **1.16.5**
 * [ ] **1.12.2**
 * [ ] **1.7.10**
+
+---
+
+## Bedrock (Geyser e Floodgate)
+
+> Jogadores de Bedrock entram em servidores Java pelo Geyser, com a conta Xbox já verificada pelo Floodgate. Digitam um código no
+> Discord uma única vez e nunca têm senha.
+* [ ] **Paper** *(e forks)*
+* [ ] **Spigot**
+* [ ] **Velocity**
+* [ ] **BungeeCord**
+* [ ] **Fabric**
+* [ ] **NeoForge**
+* [ ] **Forge**, por meio de um proxy *(não há Floodgate para Forge)*
 
 ---
 

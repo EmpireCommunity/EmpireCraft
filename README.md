@@ -1,8 +1,7 @@
 # EmpireCraft
 
-One `.jar` that connects a Minecraft server to **EmpireBot**, the Discord bot of
-[EmpireCommunity](https://empirecommunity.org). The same file works as a mod, a plugin and a proxy plugin, in every loader
-and version in the [roadmap](ROADMAP.md).
+Connects a Minecraft server to **EmpireBot**, the Discord bot of [EmpireCommunity](https://empirecommunity.org). There is one
+file per Java version, and each one works as a mod, a plugin and a proxy plugin, in every loader of the [roadmap](ROADMAP.md).
 
 **Status: starting.** The plan and the documents are ready, the code begins now, and there is nothing to download yet.
 
@@ -19,7 +18,7 @@ Details and acceptance tests: [docs/features.md](docs/features.md).
 ## Where it runs
 
 Forge, NeoForge, Fabric and Quilt; Spigot, Paper, Purpur, Pufferfish and Folia; Arclight, Youer and Mohist; Velocity and
-BungeeCord. Bedrock players enter through Geyser and Floodgate. Not every platform can do everything:
+BungeeCord. Paid and unpaid accounts enter everywhere, and Bedrock players enter through Geyser and Floodgate. Not every platform can do everything:
 [docs/platforms.md](docs/platforms.md) says what each one can.
 
 It only connects to servers of EmpireCommunity, which receive a credential. Without one it stays quiet and changes nothing.
@@ -36,7 +35,7 @@ It only connects to servers of EmpireCommunity, which receive a credential. With
 | [docs/platforms.md](docs/platforms.md) | what each platform can do |
 | [docs/project-structure.md](docs/project-structure.md) | modules, tests, build and releases |
 | [docs/contracts/empirelink.md](docs/contracts/empirelink.md) | how it talks to the bot |
-| [docs/adr/0001](docs/adr/0001-architecture-and-stack.md) | why a single file |
+| [docs/adr/0001](docs/adr/0001-architecture-and-stack.md) | why one file per Java version |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to send a pull request |
 | [SECURITY.md](SECURITY.md) | how to report a vulnerability |
 

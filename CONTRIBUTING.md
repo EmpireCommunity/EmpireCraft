@@ -1,6 +1,6 @@
 # Contributing to EmpireCraft
 
-EmpireCraft ships one jar for mods, server plugins and proxy plugins.
+EmpireCraft ships one jar per Java version, each for mods, server plugins and proxy plugins.
 It connects EmpireCommunity servers to EmpireBot over EmpireLink.
 
 ## Who decides
