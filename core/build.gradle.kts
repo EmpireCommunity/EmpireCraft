@@ -10,7 +10,10 @@ dependencies {
 
 tasks.compileJava { options.release = 17 }
 tasks.compileTestJava { options.release = 17 }
-tasks.test { useJUnitPlatform() }
+tasks.test {
+  useJUnitPlatform()
+  systemProperty("modId", providers.gradleProperty("modId").get())
+}
 
 // The core must also compile for the Java of each published file.
 val compileForNewerJava = listOf(21, 25).map { java ->
