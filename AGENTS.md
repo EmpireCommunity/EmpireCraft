@@ -28,7 +28,7 @@ The one source of rules for people and agents working here. Other files explain;
 
 - Write a credential, password, code, key or token in code, tests, documents, issues or logs. Files shipped with the
   `.jar` carry placeholders.
-- Put an address, port, host name, internal path, staff name or detail of a threat model in this repository. It is public.
+- Put a real address, port, host name, internal path, staff name or detail of a threat model in this repository. It is public.
 - Copy text or code from the private EmpireBot repository to here. If something is missing, ask for it in an issue.
 - Let a client into the world before login where login is on ([GR-20](docs/rules.md)).
 - Wait for the network on the game's main thread ([GR-82](docs/rules.md)).

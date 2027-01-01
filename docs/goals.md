@@ -33,7 +33,7 @@ The EmpireBot side is built by the EmpireBot team. Everything inside the `.jar` 
 | Subject | Who |
 |---|---|
 | Goals, rules, features, what ships and when | the owner |
-| The contract with the bot | the maintainers; the developer proposes changes by pull request |
+| The contract with the bot | the owner. The maintainers write it; the developer proposes changes by pull request |
 | Design of the code, libraries, build, and which version comes first in stage C | the developer |
 | Review and merge | the maintainers review, the owner merges |
 
@@ -43,4 +43,5 @@ The EmpireBot side is built by the EmpireBot team. Everything inside the `.jar` 
   passes its [acceptance tests](features.md), and what it does not allow is in the [table](platforms.md).
 - **A feature** is finished when its acceptance tests pass on one platform of each family that can have it.
 - **The first usable release** has stages A and B, one version of stage C, chat relay (84), staff commands (82) and the
-  link code (91). Login and whitelist (93, 92) come next, together.
+  link code (91). It does not need a ticked version: login and whitelist (93, 92) come next, together, and the box waits for
+  them.

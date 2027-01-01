@@ -13,7 +13,8 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 ## Etapas
 
 ### A. Compartilhado por todos
-> Código sem nenhuma classe do Minecraft, em Java 8, usado por todas as plataformas.
+> O núcleo, em Java 8 e sem nenhuma classe do Minecraft, usado por todas as plataformas. Nesta etapa cada adaptador faz só
+> o mínimo para provar que o núcleo inicia ali.
 * [ ] **A1** Projeto que compila: núcleo, um módulo por adaptador, testes e CI
 * [ ] **A2** Junção de tudo em um único `.jar`, sem ferramenta que coloque código de outra licença dentro dele
 * [ ] **A3** Detecção de loader, servidor e versão, com uma única inicialização, inclusive em servidor híbrido
@@ -29,7 +30,7 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 * [ ] **Mods**: Forge, NeoForge, Fabric e Quilt (Quilt usa o código do Fabric)
 * [ ] **Plugins**: Spigot, Paper, Purpur, Pufferfish e Folia
 * [ ] **Proxies**: Velocity e BungeeCord
-* [ ] **Híbridos**: Arclight, Youer e Mohist, que enxergam o `.jar` como mod e como plugin
+* [ ] **Híbridos**: Arclight, Youer e Mohist, que leem o `.jar` como mod em `mods` e como plugin em `plugins`
 * [ ] **Mod no cliente**: chave do dispositivo e login automático
 * [ ] **Faixas de versão**: o que muda junto entre versões do Minecraft (segurar o jogador antes do mundo, janelas do jogo, transferência entre servidores)
 
@@ -157,7 +158,7 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 
 ### Arclight
 > **Suporta Forge, NeoForge e Fabric + Bukkit/Spigot/Paper API.** *Versão atual: `FeudalKings / 1.0.x`.*
-* [ ] **26.3** *(Em desenvolvimento / Mais recente)*
+* [ ] **26.3** *(Ainda sem versão publicada; há prévias para a 26.4.1 e a 26.1.2)*
 * [ ] **26.1.2** *(Suporte Paper API)*
 * [ ] **1.21.11**
 * [ ] **1.21.1** *(Estável popular)*

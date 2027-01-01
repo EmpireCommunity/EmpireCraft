@@ -7,7 +7,8 @@ Words used here: **bot** is EmpireBot; **game side** is EmpireCraft (mod, plugin
 connects to a game server; **member** is someone in the community's Discord; **staff** is a member the bot marks as staff.
 
 State: **decided** by the owner; **decided, default**, where the bot can send another value, so a change is a setting and
-not a new release; or **proposed**, still waiting for a decision.
+not a new release; or **proposed**: build it like this, the owner still has to
+confirm it.
 
 ## Who decides
 
@@ -16,7 +17,7 @@ not a new release; or **proposed**, still waiting for a decision.
 | GR-1 | The bot decides everything about identity, access, permissions and delivery. The game side asks, applies the answer and reports. It never declares its own permissions or server type | decided |
 | GR-2 | The game side opens the connection to the bot. It never listens on a port for the bot | decided |
 | GR-3 | Each community server has its own credential, which ships as a placeholder. It never appears in the repository, a log, an error, a crash report or a command's output | decided |
-| GR-4 | Only servers of the community get a credential. There is no reduced mode without one: the game side logs one clear line, stays disconnected and, where login is on, lets nobody in | decided |
+| GR-4 | Only servers of the community get a credential. There is no reduced mode without one: the game side logs one clear line, stays disconnected and changes nothing. But it remembers on disk that login was switched on: from then on, without the bot and without a valid list, nobody enters, also after a restart. Whoever has the server's files can switch it off by hand in the settings | decided |
 | GR-5 | RCON is not used for anything EmpireLink can do | decided |
 | GR-6 | The game side does no hardening of other mods or plugins, and never depends on a third-party login mod or plugin | decided |
 
@@ -39,7 +40,7 @@ not a new release; or **proposed**, still waiting for a decision.
 | GR-21 | A linked member may enter. Leaving Discord, a ban or a revoked link removes access on every community server at once, including whoever is online | decided |
 | GR-22 | On a server in offline mode, whitelist and login are switched on together. A whitelist alone protects nothing there, because anyone can type a member's name | decided |
 | GR-23 | The order on a server is: chat relay and staff commands first, whitelist and login together later. Each one is switched on by the bot, separately | decided |
-| GR-24 | A refusal says the same thing for an unknown, banned or blocked name, and points to Discord. The reason goes only to the bot | decided, default |
+| GR-24 | Before proving who they are, nobody learns whether a name is known, linked, banned or blocked: the game asks and answers the same for any name, and points to Discord. The reason is given only there | decided, default |
 
 ## Login
 
@@ -75,7 +76,7 @@ not a new release; or **proposed**, still waiting for a decision.
 | GR-61 | Login commands, passwords and codes never go to the chat relay, the server's log or another plugin | decided |
 | GR-62 | Text from the game is data. The bot publishes it with no mentions, no active markdown and no link previews; the game side sends it raw and does not try to clean it for Discord | decided |
 | GR-63 | Text from Discord is data too. The game side shows it as plain text: no command, click action, selector or colour code inside it has effect | decided |
-| GR-64 | The relay keeps nothing on disk. What waits while the bot is away stays in memory, limited, and is dropped after being sent | decided |
+| GR-64 | The relay keeps nothing on disk. What waits while the bot is away stays in memory, limited, and is dropped once the bot confirms it | decided |
 | GR-65 | No personal data, chat text or message content in the server's log beyond what the game already writes | decided |
 
 ## Commands and delivery
@@ -94,7 +95,7 @@ not a new release; or **proposed**, still waiting for a decision.
 | Id | Rule | State |
 |---|---|---|
 | GR-80 | The player always knows what is happening: waiting, what to type and where, and how long a code lasts | decided |
-| GR-81 | Every message exists in Portuguese (pt-BR, the base) and English, chosen by the member's preference in the bot, then the language of the client, then the server's default | decided |
+| GR-81 | Every message exists in Portuguese (pt-BR, the base) and English, chosen by the member's preference in the bot, then the language of the client, then the server's default. Before login, only the last two | decided |
 | GR-82 | The bot being slow never freezes the server. Nothing waits for the network on the game's main thread | decided |
 | GR-83 | Each feature can be switched off on its own, and a feature a platform cannot do is reported as absent, never half done | decided |
 

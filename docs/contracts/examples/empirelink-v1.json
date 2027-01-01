@@ -26,9 +26,17 @@
       "access",
       "lookup",
       "map",
-      "transfer",
       "ranks",
       "delivery"
+     ],
+     "commands": [
+      "announce",
+      "kick",
+      "ban",
+      "mute",
+      "rename",
+      "save",
+      "run"
      ],
      "ways": [
       "device",
@@ -56,6 +64,10 @@
      ],
      "settings": {
       "code_hint": "#link",
+      "addresses": [
+       "play.example.com",
+       "play.example.com:25570"
+      ],
       "offline_after_seconds": 300
      }
     }
@@ -68,6 +80,7 @@
     "type": "settings",
     "id": "00000000-0000-4000-8000-000000000003",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "on": [
       "chat",
@@ -78,6 +91,10 @@
      ],
      "settings": {
       "code_hint": "#link",
+      "addresses": [
+       "play.example.com",
+       "play.example.com:25570"
+      ],
       "offline_after_seconds": 300
      }
     }
@@ -104,6 +121,7 @@
     "type": "server.started",
     "id": "00000000-0000-4000-8000-000000000005",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {}
    }
   },
@@ -114,6 +132,7 @@
     "type": "server.stopping",
     "id": "00000000-0000-4000-8000-000000000006",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {}
    }
   },
@@ -124,6 +143,7 @@
     "type": "players.online",
     "id": "00000000-0000-4000-8000-000000000007",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "players": [
       {
@@ -147,6 +167,7 @@
     "type": "player.joined",
     "id": "00000000-0000-4000-8000-000000000008",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "player": {
       "name": "Ana_Builder",
@@ -163,6 +184,7 @@
     "type": "player.left",
     "id": "00000000-0000-4000-8000-000000000009",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "player": {
       "name": "Ana_Builder",
@@ -179,6 +201,7 @@
     "type": "player.died",
     "id": "00000000-0000-4000-8000-000000000010",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "player": {
       "name": "Ana_Builder",
@@ -196,6 +219,7 @@
     "type": "chat.from_game",
     "id": "00000000-0000-4000-8000-000000000011",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "player": {
       "name": "Ana_Builder",
@@ -227,6 +251,7 @@
     "type": "notice",
     "id": "00000000-0000-4000-8000-000000000013",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "source": "example_mod",
      "title": "Evento",
@@ -241,6 +266,7 @@
     "type": "command.announce",
     "id": "00000000-0000-4000-8000-000000000014",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "text": "Reinício em 5 minutos"
@@ -268,6 +294,7 @@
     "type": "command.kick",
     "id": "00000000-0000-4000-8000-000000000016",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "player": {
@@ -292,12 +319,13 @@
    }
   },
   {
-   "name": "command.kick, unknown player",
+   "name": "command.kick, player not online",
    "from": "bot",
    "message": {
     "type": "command.kick",
     "id": "00000000-0000-4000-8000-000000000018",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "player": {
@@ -308,7 +336,7 @@
    }
   },
   {
-   "name": "command.kick, unknown player: result",
+   "name": "command.kick, player not online: result",
    "from": "game",
    "message": {
     "type": "result",
@@ -330,6 +358,7 @@
     "type": "command.ban",
     "id": "00000000-0000-4000-8000-000000000020",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "player": {
@@ -362,6 +391,7 @@
     "type": "command.unban",
     "id": "00000000-0000-4000-8000-000000000022",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "player": {
@@ -392,6 +422,7 @@
     "type": "command.mute",
     "id": "00000000-0000-4000-8000-000000000024",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "player": {
@@ -424,6 +455,7 @@
     "type": "command.unmute",
     "id": "00000000-0000-4000-8000-000000000026",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "player": {
@@ -454,6 +486,7 @@
     "type": "command.rename",
     "id": "00000000-0000-4000-8000-000000000028",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "player": {
@@ -484,6 +517,7 @@
     "type": "command.save",
     "id": "00000000-0000-4000-8000-000000000030",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a"
     }
@@ -510,6 +544,7 @@
     "type": "command.run",
     "id": "00000000-0000-4000-8000-000000000032",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "by": "staff-7f3a",
      "line": "time set day"
@@ -540,6 +575,7 @@
     "type": "punishments",
     "id": "00000000-0000-4000-8000-000000000034",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "bans": [
       {
@@ -562,6 +598,7 @@
     "type": "link.code",
     "id": "00000000-0000-4000-8000-000000000035",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder",
@@ -595,6 +632,7 @@
     "type": "link.confirmed",
     "id": "00000000-0000-4000-8000-000000000037",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "player": {
       "name": "Ana_Builder",
@@ -612,6 +650,7 @@
     "type": "player.info",
     "id": "00000000-0000-4000-8000-000000000038",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder"
@@ -650,6 +689,7 @@
     "type": "player.inventory",
     "id": "00000000-0000-4000-8000-000000000040",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder"
@@ -695,6 +735,7 @@
     "type": "player.location",
     "id": "00000000-0000-4000-8000-000000000042",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder"
@@ -728,6 +769,7 @@
     "type": "player.stats",
     "id": "00000000-0000-4000-8000-000000000044",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder"
@@ -762,6 +804,7 @@
     "type": "map.watch",
     "id": "00000000-0000-4000-8000-000000000046",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "seconds": 60
     }
@@ -808,6 +851,7 @@
     "type": "player.transfer",
     "id": "00000000-0000-4000-8000-000000000049",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder"
@@ -842,6 +886,7 @@
     "type": "player.transfer",
     "id": "00000000-0000-4000-8000-000000000051",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder"
@@ -875,6 +920,7 @@
     "type": "ranks.set",
     "id": "00000000-0000-4000-8000-000000000053",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "player": {
       "name": "Ana_Builder",
@@ -908,6 +954,7 @@
     "type": "delivery.apply",
     "id": "00000000-0000-4000-8000-000000000055",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
     "data": {
      "delivery_id": "55555555-5555-4555-8555-555555555555",
      "player": {
@@ -959,6 +1006,7 @@
     "type": "delivery.state",
     "id": "00000000-0000-4000-8000-000000000057",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "delivery_id": "55555555-5555-4555-8555-555555555555",
      "state": "applied"
@@ -972,6 +1020,7 @@
     "type": "delivery.state",
     "id": "00000000-0000-4000-8000-000000000058",
     "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
     "data": {
      "delivery_id": "55555555-5555-4555-8555-555555555555",
      "state": "failed",

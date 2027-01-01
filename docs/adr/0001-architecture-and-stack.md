@@ -46,7 +46,7 @@ The first issues exist to answer these, before any feature is written. The facts
 
 1. **Old loaders read every class in the file.** One made for a newer Java can make them refuse the whole `.jar`.
 2. **Paper 1.20.5 to 1.21.11 rewrites plugins** and breaks on classes of Java 25, unless the file says it does not need it.
-3. **Hybrids may start it twice**, as mod and as plugin.
+3. **Hybrids may start it twice**, when a copy is in `mods` and another in `plugins`.
 4. **Several build tools in one Gradle build.** They need different versions of Gradle and Java.
 
 If one of them cannot be solved, the owner decides what gives way: a version leaves the list, or an old range gets its own
