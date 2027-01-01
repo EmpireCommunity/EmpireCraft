@@ -1,6 +1,6 @@
 # Platforms
 
-What each platform can do, and the facts that shape the single file. The list of versions is in the
+What each platform can do, and the facts that shape the files. The list of versions is in the
 [roadmap](../ROADMAP.md). Facts were read in the source or the official documents of each platform on 2027-01-01; check them
 again when you get to a version, because loaders change.
 
@@ -15,10 +15,11 @@ again when you get to a version, because loaders change.
 | 82 staff commands | Yes | Yes | Yes | Yes | Part (2) | Part (2) |
 | 91 link code | Yes | Yes | Yes | Yes | Yes | Yes |
 | 92 whitelist | Yes | Yes | Yes | Yes | Yes | Yes |
+| 93 paid and unpaid accounts | Yes | Yes | Yes | Yes | Yes | Yes |
 | 93 device key, client mod | Yes | Part (3) | Yes | No (4) | Yes | Part (5) |
 | 93 password in a dialog | Part (6) | No | Yes | No | No | No |
 | 93 code typed in Discord | Yes | Yes | Yes | Yes | Yes | Yes |
-| 93 paid account with nothing to type (hybrid) | No | No | No | No | Yes | No (7) |
+| 93 paid account with nothing to type and no client mod | No | No | No | No | Yes | No (7) |
 | 93 Bedrock through Floodgate | Part (8) | No | Yes | Yes | Yes | Yes |
 | 87 lookup, 83 look inside | Yes | Yes | Yes | Yes | Part (9) | Part (9) |
 | 86 transfer | Part (10) | No (10) | Yes | Part (10) | Yes | Yes |
@@ -32,12 +33,13 @@ again when you get to a version, because loaders change.
 5. For clients of 1.13 and later. Older ones cannot exchange anything custom at login.
 6. The game has dialogs from 1.21.6. Opening one before the world depends on the loader and is to be proved.
 7. It could, with a setting per connection, but the rule is Velocity only (GR-35).
-8. Floodgate exists for Fabric and NeoForge in the newest versions. There is none for Forge.
+8. Floodgate exists for Fabric and NeoForge in the newest versions. There is none for Forge: there, and in older versions, Bedrock players
+   come in through a proxy.
 9. The proxy knows the connection, not the world. The `.jar` in the server behind it answers.
 10. The transfer of the game exists from 1.20.5. In older versions, only behind a proxy.
 
-**With a proxy in front**, login is done at the proxy and the server behind accepts only who comes from it. The same `.jar`
-goes in both, each with its own credential. The bot switches each feature on in only one of the two, so nothing arrives twice:
+**With a proxy in front**, login is done at the proxy and the server behind accepts only who comes from it. The `.jar` of its Java
+goes in each, each with its own credential. The bot switches each feature on in only one of the two, so nothing arrives twice:
 login at the proxy; chat, deaths, lookups and delivery in the server. Velocity's secure forwarding needs help from another mod on Forge, NeoForge and Fabric; Forge 1.20.1 also needs
 a plugin on the proxy.
 
@@ -56,23 +58,24 @@ the second has to notice the first.
 
 Velocity 3.5 needs Java 21, and 4.x needs 25. BungeeCord needs 17. The names of the game's own classes also change: from 26.1 the game is published
 without obfuscation, and before that each loader has its own names at run time. That is why each adapter is compiled for its
-version.
+version. There is one published file per line of this table, and the Java 8 one is made last
+([ADR-0001](adr/0001-architecture-and-stack.md)).
 
-## Facts that shape the file
+## Facts that shape the files
 
-- **Forge 1.7.10 and 1.12.2 read every `.class` of the file** and ignore the whole `.jar` if one cannot be read. They do not
+- **Only for the Java 8 file:** Forge 1.7.10 and 1.12.2 read every `.class` of the file and ignore the whole `.jar` if one cannot be read. They do not
   skip any folder, `META-INF/versions` and `module-info.class` included, and they cannot read classes newer than Java 8. So newer classes cannot be in the open: an inner `.jar`, for
   example, is not read by them. Forge 1.16.5, 1.20.1 and NeoForge only skip the class they cannot read.
-- **1.7.10 also ignores a file whose manifest has `TweakClass` or `FMLCorePlugin`.**
+- **Only for the Java 8 file:** 1.7.10 also ignores a file whose manifest has `TweakClass` or `FMLCorePlugin`.
 - **Forge keeps only one `@Mod` class per id, and NeoForge starts all of them.** One entry class for each of the two annotations,
   which chooses the adapter.
 - **Descriptors live together.** Forge, and NeoForge up to 1.20.4, read `META-INF/mods.toml`; NeoForge from 1.20.5 reads
   `META-INF/neoforge.mods.toml`. Neither complains about the other's when its own is there. `loaderVersion` must be open
   (`[1,)`): Forge 26.3 refuses `[2,)`.
-- **Paper 1.20.5 to 1.21.11 rewrites plugins**, which breaks on Java 25 classes and removes signatures. The manifest line
+- **Paper 1.20.5 to 1.21.11 rewrites plugins**, which removes signatures and breaks on classes of Java 25. The manifest line
   `paperweight-mappings-namespace: mojang` turns that off. When there is a `paper-plugin.yml`, Paper uses it and ignores
   `plugin.yml`.
-- **`api-version` in `plugin.yml` is `1.13`:** 1.16.5 refuses a newer one, and the later versions accept it. `paper-plugin.yml` has its own.
+- **`api-version` in `plugin.yml`** is the oldest version of the file, and the later ones accept it. 1.16.5 refuses one newer than itself. `paper-plugin.yml` has its own.
 - **Folia** only loads a plugin with `folia-supported: true`.
 - **Velocity** only looks for `velocity-plugin.json`, in the root of the file. **BungeeCord** prefers `bungee.yml` to `plugin.yml`.
 - **Knowing a hybrid:** Mohist calls itself Cauldron on 1.7.10, so look for a class of each one and not for the name.

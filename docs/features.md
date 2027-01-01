@@ -105,14 +105,14 @@ offline-mode server: refused, with a clear line in the log (GR-22).
 
 ## 93 · Login in the game
 
-The player proves who they are **before** receiving anything of the world (GR-20).
+The player proves who they are **before** receiving anything of the world (GR-20). Paid and unpaid accounts enter on every platform.
 
 | Player | Login |
 |---|---|
 | Has our mod on the computer | device key, automatic; a code typed in Discord the first time |
 | Plain client, platform with a dialog before the world | game password in the dialog, with the warning of GR-32 |
 | Plain client, platform without it | one-time code typed in Discord |
-| Paid account already linked, behind Velocity | verified by Mojang, nothing to type (GR-35) |
+| Paid account already linked, without the mod, behind Velocity | verified by Mojang, nothing to type (GR-35) |
 | Bedrock through Geyser and Floodgate | Xbox already verified; code once |
 | Staff | registered device, plus a code typed in Discord every 12 hours (GR-36) |
 

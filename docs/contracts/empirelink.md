@@ -116,8 +116,9 @@ Features: `chat`, `notices`, `commands`, `link`, `access`, `lookup`, `map`, `tra
 `can`. `access` is whitelist and login together, because one without the other protects nothing (GR-22); on a server in online mode
 the game has already verified the account, and the bot only says who may enter.
 
-`settings` has `code_hint` (where to type a code), `addresses` (every public address of this server, as players type it) and
-`offline_after_seconds`.
+`settings` has `code_hint` (where to type a code), `addresses` (every public address of this server, as players type it),
+`offline_after_seconds` and `login_at_proxy` (see [login.md](login.md#6-behind-a-proxy)); the game side refuses the last one if it
+does not check the secret of the forwarding.
 
 ## 5. Everyday messages
 
@@ -129,7 +130,7 @@ table says id.
 | Message | From | Kind | `data` |
 |---|---|---|---|
 | `server.started`, `server.stopping` | game | kept | empty |
-| `players.online` | game | kept | `players`: everyone online now |
+| `players.online` | game | kept | `players`: everyone online now, each with `attempt` when `access` is on |
 | `player.joined`, `player.left` | game | kept | `player`, always after login; `attempt` when `access` is on |
 | `player.died` | game | kept | `player`, `text` as shown in the game |
 | `chat.from_game` | game | kept, 5 minutes | `player`, `text` exactly as written (GR-62) |
@@ -174,8 +175,10 @@ the reason, because without login nobody has proved who they are. With `access` 
 `until`) or `command` (`line`, prepared by staff).
 
 - The id goes to the disk **before** the first part. An id already applied answers `applied` and delivers nothing (GR-72).
-- One attempt at a time per id. `pending` holds nothing back: only a new `delivery.apply` from the bot tries again.
-- `failed` means that **nothing** was given. If part of it may have been, the reason is `interrupted`, and staff decide.
+- One attempt at a time per id. `pending` holds nothing back: only a new `delivery.apply` from the bot tries again, with a new message
+  `id` and the same `delivery_id`.
+- `failed` means that **nothing** was given, except with `interrupted`: part of it may have been, so the bot neither returns nor sends it
+  again by itself, and staff decide.
 
 `host` and `port` of a transfer are used and forgotten: not in a file, not in the log.
 

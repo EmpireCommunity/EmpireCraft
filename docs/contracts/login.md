@@ -16,7 +16,7 @@ signature to test against: [login-v1.json](examples/login-v1.json).
 
 | Message | From | Kind | `data` | `value` |
 |---|---|---|---|---|
-| `access.check` | game | request | `attempt`, `player` (`name`, `kind`, and `id` only if verified), `ip`, `verified`: `none` or `xbox`, `ways`: what this player can do | decision |
+| `access.check` | game | request | `attempt`, `player` (`name`, `kind`, and `id` only if verified), `ip`, `verified`: `none`, `mojang` or `xbox`, `ways`: what this player can do | decision |
 | `access.prove` | game | request | `attempt`, `way`, and the fields of the way | decision |
 | `access.ready` | bot | live | `attempt`, and the decision `allow` or `deny` | |
 | `access.end` | bot | kept | `player` with id, `reason`: `removed`, `elsewhere` or `released`, and `attempt` with `elsewhere` | |
@@ -35,9 +35,10 @@ signature to test against: [login-v1.json](examples/login-v1.json).
 - **An attempt without `allow` never affects who is inside.** Typing the name of someone who is playing must not remove them,
   even where the game does that by itself.
 - The first `prove` depends only on `ways`, never on the name: `device` if it is there, then `password`, then `code`. Nobody
-  learns anything about a name before proving it is theirs.
-- At most 3 attempts in course per `ip`, and 20 in all. The game side refuses the rest by itself, with `wait`. They do not count in
-  the limits of the other messages, so a crowd at the door does not stop the chat.
+  learns anything about a name before proving it is theirs. The one exception is `mojang`, explained below.
+- At most 3 attempts in course per `ip`, where an IPv6 address counts by its /64, and 20 in all. Over the first limit the game side
+  refuses by itself, with `wait`. Over the second, the attempt waiting longest leaves with `wait` and the new one goes on. They do
+  not count in the limits of the other messages, so a crowd at the door does not stop the chat.
 - `access.check` and `access.prove` are never queued: with the bot away, section 4 applies.
 
 **`ip`** is the player's own address. Behind a proxy it comes from the secure forwarding; if it is not known, the field is left
@@ -66,7 +67,8 @@ empirelink-login-1
 - **Who checks builds the text again from its own values** and refuses an `address` that is not exactly in `addresses`, from the
   settings. That is what makes an answer given to one server worthless at another. The refusal is `deny` with `wrong_address`,
   which asks the player to enter by the published address, and never turns into a code.
-- A signature with a zero in either half is refused before the library checks it: some versions of Java accept it.
+- Each half of the signature must be between 1 and the order of the curve minus 1. This is checked before the library does it,
+  because some versions of Java accept a zero.
 - The client mod signs only this text, only while entering a server, once per connection.
 - **New computer:** right signature with a key the bot does not know gets `prove` with the way `code`. After the code, that key is
   registered.
@@ -85,6 +87,7 @@ Nothing goes back from the game: the player types it in Discord.
 
 - Used for a new computer, a plain client without the dialog, staff every 12 hours on a registered computer, and a name not linked
   yet.
+- **It is accepted only from the member who owns the name, or who is linking a free one.**
 - **Each attempt has its own code, and the code only approves who was shown it:** that attempt, while it waits. After a
   disconnection, the same key if there is a client mod; without one, the next entry with the same name, server and `ip`, once,
   within 2 minutes after the code was typed. Without `ip`, the player has to wait connected.
@@ -92,10 +95,13 @@ Nothing goes back from the game: the player types it in Discord.
 - The server usually writes the reason of a disconnection in its log. The code must not appear there (GR-61).
 - A name that may not enter gets a code like any other. The reason appears only in Discord, to who types it.
 
-### `mojang`: paid account, behind Velocity
+### `mojang`: paid account
 
-With `mojang` in `ways`, the bot may ask for it. The proxy then makes the game verify the account and sends `access.prove` with `id`.
-If the verification fails, the connection ends.
+- **Server in online mode:** the game has already verified the account, so `access.check` says `verified` `mojang`, with the `id`. The bot
+  decides by that id, **never by the name**.
+- **Behind Velocity:** with `mojang` in `ways`, the bot may ask for it after `device`, and only for a name linked to a paid account,
+  because asking disconnects whoever does not have one. The proxy makes the game verify the account and sends `access.prove` with
+  `id`. If the verification fails, the connection ends. This lets a stranger learn that the name belongs to a paid account (GR-35).
 
 ### Bedrock
 
@@ -105,16 +111,17 @@ client wrote.
 ## 3. While inside
 
 - `player.joined` is sent only after `allow`, with the `attempt`. The bot keeps one session per name and ends the other (GR-11).
-- With `access.end` the player leaves within 5 seconds, and **attempts in course with that name are cancelled too**. `removed`
-  shows the neutral text. `elsewhere` ends only the session of that `attempt` and says they entered from another place. `released` also
-  clears what GR-14 lists.
-- After a reconnection, `players.online` tells the bot who is inside. It answers `access.end` for who should not be.
+- With `access.end` the player leaves within 5 seconds. `removed` shows the neutral text, and `released` also clears what GR-14 lists.
+  **Both also cancel the attempts in course with that name, and whoever has `allow` but is not inside yet.** `elsewhere` touches only
+  its `attempt`, and says they entered from another place.
+- After a reconnection, `players.online` tells the bot who is inside, each one with its `attempt`. It answers `access.end` for who should not be.
 - When `access` is switched on, whoever entered without `allow` leaves.
 
 ## 4. Without the bot
 
 **After a restart.** The game side keeps on disk only whether `access` was on. If it was, nobody enters before `welcome`, also when the
-credential or the version is refused. Whoever has the server's files can switch it off by hand in the settings (GR-4).
+credential or the version is refused. If that record cannot be read, it counts as on. Whoever has the server's files can switch it
+off by hand in the settings (GR-4); then `access` also leaves `can`.
 
 **With a list.** `access.list` has `version`, `valid_seconds`, `part`, `parts` and `players`: `name`, `id`, `language` and `public_keys`. Staff
 and who has no registered computer are not in it.
@@ -128,7 +135,7 @@ and who has no registered computer are not in it.
 
 ## 5. Between the client mod and the server
 
-Both are the same `.jar`, so the format is the developer's choice. It must:
+Both use the same `.jar`, so the format is the developer's choice. It must:
 
 - work in the phase before the world, in each version that can, and stay silent on servers without EmpireCraft;
 - accept nothing bigger or later than expected, and treat everything from the other side as false until checked;
@@ -137,4 +144,5 @@ Both are the same `.jar`, so the format is the developer's choice. It must:
 ## 6. Behind a proxy
 
 Login is done at the proxy only if the server behind it checks the secret of the forwarding, as Velocity's modern forwarding does.
-Otherwise anyone who reaches that server directly skips the login, so the server does its own.
+Otherwise anyone who reaches that server directly skips the login, so the server does its own. A server that checks it receives
+`login_at_proxy` in the settings, and counts as having login on for ranks and delivery (GR-74).

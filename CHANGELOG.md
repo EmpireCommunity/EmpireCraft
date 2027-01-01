@@ -6,8 +6,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
-- One universal `.jar` for every loader, server, proxy and version, with a shared core in Java 8 (ADR-0001, accepted).
-  It replaces one file per loader with NeoForge first.
+- One source and one `.jar` per Java version (17, 21, 25 and, last, 8), each for every loader, server and proxy of its Minecraft
+  versions, with a shared core that starts at Java 17 (ADR-0001, accepted). It replaces one file per loader with NeoForge first.
 - The developer chooses which version comes first; the order is shared code, family code, then one version at a time.
 - Releases go to GitHub Releases. Publishing anywhere else is a later decision of the owner.
 - `AGENTS.md` is the one source of rules; the plan became the roadmap and the features with acceptance tests.
@@ -19,8 +19,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Added
 
 - Roadmap with every supported platform and version (`ROADMAP.md`).
+- EmpireLink and login contracts, version 1, with example messages.
 - Goals, rules the game side obeys, and every feature with its acceptance tests (`docs/`).
-- What each platform can do, and the facts that shape the single file (`docs/platforms.md`).
+- What each platform can do, and the facts that shape the files (`docs/platforms.md`).
 - Contributing and security guides, code owners, pull request and issue templates.
 - Build and supply chain requirements (`docs/project-structure.md`).
 - Required Claude Code plugin `discord-dev` (project settings, marketplace, rules in `AGENTS.md`).
