@@ -1,0 +1,559 @@
+{
+ "protocol": 1,
+ "note": "Every value is invented. The signature is real and matches signed_text; its private key was thrown away.",
+ "signed_text": "empirelink-login-1\nsurvival\n66666666-6666-4666-8666-666666666666\nY2hhbGxlbmdlLWV4YW1wbGUtMzItYnl0ZXMtbG9uZyE=\nAna_Builder\nplay.example.com",
+ "messages": [
+  {
+   "name": "client mod: check",
+   "from": "game",
+   "message": {
+    "type": "access.check",
+    "id": "00000000-0000-4000-9000-000000000001",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "player": {
+      "name": "Ana_Builder",
+      "kind": "java"
+     },
+     "ip": "192.0.2.10",
+     "verified": "none",
+     "ways": [
+      "device",
+      "code"
+     ]
+    }
+   }
+  },
+  {
+   "name": "client mod: check: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000002",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000001",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "prove",
+      "way": "device",
+      "challenge": "Y2hhbGxlbmdlLWV4YW1wbGUtMzItYnl0ZXMtbG9uZyE=",
+      "expires_at": "2027-01-01T21:05:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "known computer",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000003",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "device",
+     "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEk8EA7T3b9TJz67uhy1IfI/J27QNUuYgmh/7wHAIGDc0DyJ2EFaubmZzZkuohCEomKyX6hSVhhqyWvE2vEwoifQ==",
+     "signature": "MEUCIEvwG7xtopY6Fl9o36EjCgOh/TkmjKnBxHK66Vd4XURiAiEAsu/AB4QR3jcH5uuXpGMFa8cvpZ0h8YRYAtBm2MAnulA=",
+     "address": "play.example.com"
+    }
+   }
+  },
+  {
+   "name": "known computer: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000004",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000003",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "allow",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "language": "pt-BR"
+     }
+    }
+   }
+  },
+  {
+   "name": "new computer, or staff whose 12 hours ended",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000005",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "device",
+     "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEk8EA7T3b9TJz67uhy1IfI/J27QNUuYgmh/7wHAIGDc0DyJ2EFaubmZzZkuohCEomKyX6hSVhhqyWvE2vEwoifQ==",
+     "signature": "MEUCIEvwG7xtopY6Fl9o36EjCgOh/TkmjKnBxHK66Vd4XURiAiEAsu/AB4QR3jcH5uuXpGMFa8cvpZ0h8YRYAtBm2MAnulA=",
+     "address": "play.example.com"
+    }
+   }
+  },
+  {
+   "name": "new computer, or staff whose 12 hours ended: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000006",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000005",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "prove",
+      "way": "code",
+      "code": "K7QF-2MXD",
+      "expires_at": "2027-01-01T21:10:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "signed for another address",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000007",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "device",
+     "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEk8EA7T3b9TJz67uhy1IfI/J27QNUuYgmh/7wHAIGDc0DyJ2EFaubmZzZkuohCEomKyX6hSVhhqyWvE2vEwoifQ==",
+     "signature": "MEUCIEvwG7xtopY6Fl9o36EjCgOh/TkmjKnBxHK66Vd4XURiAiEAsu/AB4QR3jcH5uuXpGMFa8cvpZ0h8YRYAtBm2MAnulA=",
+     "address": "other.example.net"
+    }
+   }
+  },
+  {
+   "name": "signed for another address: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000008",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000007",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "deny",
+      "text": "wrong_address"
+     }
+    }
+   }
+  },
+  {
+   "name": "code typed while the player waits",
+   "from": "bot",
+   "message": {
+    "type": "access.ready",
+    "id": "00000000-0000-4000-9000-000000000009",
+    "at": "2027-01-01T21:00:00Z",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "decision": "allow",
+     "id": "11111111-1111-4111-8111-111111111111",
+     "language": "pt-BR"
+    }
+   }
+  },
+  {
+   "name": "plain client with the dialog: check, the same for any name",
+   "from": "game",
+   "message": {
+    "type": "access.check",
+    "id": "00000000-0000-4000-9000-000000000010",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "player": {
+      "name": "Ana_Builder",
+      "kind": "java"
+     },
+     "ip": "192.0.2.10",
+     "verified": "none",
+     "ways": [
+      "password",
+      "code"
+     ]
+    }
+   }
+  },
+  {
+   "name": "plain client with the dialog: check, the same for any name: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000011",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000010",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "prove",
+      "way": "password",
+      "expires_at": "2027-01-01T21:05:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "right password",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000012",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "password",
+     "password": "<what the player typed>"
+    }
+   }
+  },
+  {
+   "name": "right password: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000013",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000012",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "allow",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "language": "pt-BR"
+     }
+    }
+   }
+  },
+  {
+   "name": "wrong password, or a name that does not exist",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000014",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "password",
+     "password": "<what the player typed>"
+    }
+   }
+  },
+  {
+   "name": "wrong password, or a name that does not exist: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000015",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000014",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "prove",
+      "way": "password",
+      "expires_at": "2027-01-01T21:05:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "wrong too many times",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000016",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "password",
+     "password": "<what the player typed>"
+    }
+   }
+  },
+  {
+   "name": "wrong too many times: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000017",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000016",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "deny",
+      "text": "wait",
+      "retry_after": 60
+     }
+    }
+   }
+  },
+  {
+   "name": "the player has no password",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000018",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "code"
+    }
+   }
+  },
+  {
+   "name": "the player has no password: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000019",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000018",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "prove",
+      "way": "code",
+      "code": "K7QF-2MXD",
+      "expires_at": "2027-01-01T21:10:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "plain client without the dialog, the same for any name",
+   "from": "game",
+   "message": {
+    "type": "access.check",
+    "id": "00000000-0000-4000-9000-000000000020",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "player": {
+      "name": "Ana_Builder",
+      "kind": "java"
+     },
+     "ip": "192.0.2.10",
+     "verified": "none",
+     "ways": [
+      "code"
+     ]
+    }
+   }
+  },
+  {
+   "name": "plain client without the dialog, the same for any name: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000021",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000020",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "prove",
+      "way": "code",
+      "code": "K7QF-2MXD",
+      "expires_at": "2027-01-01T21:10:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "behind Velocity, paid account",
+   "from": "game",
+   "message": {
+    "type": "access.check",
+    "id": "00000000-0000-4000-9000-000000000022",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "player": {
+      "name": "Ana_Builder",
+      "kind": "java"
+     },
+     "ip": "192.0.2.10",
+     "verified": "none",
+     "ways": [
+      "mojang",
+      "code"
+     ]
+    }
+   }
+  },
+  {
+   "name": "behind Velocity, paid account: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000023",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000022",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "prove",
+      "way": "mojang",
+      "expires_at": "2027-01-01T21:05:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "verified by Mojang",
+   "from": "game",
+   "message": {
+    "type": "access.prove",
+    "id": "00000000-0000-4000-9000-000000000024",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "way": "mojang",
+     "id": "11111111-1111-4111-8111-111111111111"
+    }
+   }
+  },
+  {
+   "name": "verified by Mojang: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000025",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000024",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "allow",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "language": "pt-BR"
+     }
+    }
+   }
+  },
+  {
+   "name": "Bedrock already linked",
+   "from": "game",
+   "message": {
+    "type": "access.check",
+    "id": "00000000-0000-4000-9000-000000000026",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "attempt": "66666666-6666-4666-8666-666666666666",
+     "player": {
+      "name": "Bia",
+      "kind": "bedrock",
+      "id": "22222222-2222-4222-8222-222222222222"
+     },
+     "ip": "192.0.2.10",
+     "verified": "xbox",
+     "ways": [
+      "code"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Bedrock already linked: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-9000-000000000027",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-9000-000000000026",
+    "data": {
+     "ok": true,
+     "value": {
+      "decision": "allow",
+      "id": "22222222-2222-4222-8222-222222222222",
+      "language": "pt-BR"
+     }
+    }
+   }
+  },
+  {
+   "name": "access.end",
+   "from": "bot",
+   "message": {
+    "type": "access.end",
+    "id": "00000000-0000-4000-9000-000000000028",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111"
+     },
+     "reason": "removed"
+    }
+   }
+  },
+  {
+   "name": "access.end, entered elsewhere",
+   "from": "bot",
+   "message": {
+    "type": "access.end",
+    "id": "00000000-0000-4000-9000-000000000029",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111"
+     },
+     "reason": "elsewhere",
+     "attempt": "66666666-6666-4666-8666-666666666666"
+    }
+   }
+  },
+  {
+   "name": "access.list",
+   "from": "bot",
+   "message": {
+    "type": "access.list",
+    "id": "00000000-0000-4000-9000-000000000030",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "version": 42,
+     "valid_seconds": 21600,
+     "part": 1,
+     "parts": 1,
+     "players": [
+      {
+       "name": "Ana_Builder",
+       "id": "11111111-1111-4111-8111-111111111111",
+       "language": "pt-BR",
+       "public_keys": [
+        "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEk8EA7T3b9TJz67uhy1IfI/J27QNUuYgmh/7wHAIGDc0DyJ2EFaubmZzZkuohCEomKyX6hSVhhqyWvE2vEwoifQ=="
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

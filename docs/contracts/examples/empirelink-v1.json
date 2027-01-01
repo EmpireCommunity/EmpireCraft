@@ -1,0 +1,1032 @@
+{
+ "protocol": 1,
+ "note": "Every value is invented.",
+ "messages": [
+  {
+   "name": "hello",
+   "from": "game",
+   "message": {
+    "type": "hello",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "at": "2027-01-01T21:00:00Z",
+    "data": {
+     "app": "empirecraft",
+     "app_version": "0.1.0",
+     "game": "minecraft",
+     "game_version": "1.20.1",
+     "platform": "forge",
+     "platform_version": "47.4.32",
+     "role": "server",
+     "verifies_accounts": false,
+     "can": [
+      "chat",
+      "notices",
+      "commands",
+      "link",
+      "access",
+      "lookup",
+      "map",
+      "ranks",
+      "delivery"
+     ],
+     "commands": [
+      "announce",
+      "kick",
+      "ban",
+      "mute",
+      "rename",
+      "save",
+      "run"
+     ],
+     "ways": [
+      "device",
+      "code"
+     ],
+     "language": "pt-BR"
+    }
+   }
+  },
+  {
+   "name": "welcome",
+   "from": "bot",
+   "message": {
+    "type": "welcome",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000001",
+    "data": {
+     "server_id": "survival",
+     "on": [
+      "chat",
+      "notices",
+      "commands",
+      "link"
+     ],
+     "settings": {
+      "code_hint": "#link",
+      "addresses": [
+       "play.example.com",
+       "play.example.com:25570"
+      ],
+      "offline_after_seconds": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "settings",
+   "from": "bot",
+   "message": {
+    "type": "settings",
+    "id": "00000000-0000-4000-8000-000000000003",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "on": [
+      "chat",
+      "notices",
+      "commands",
+      "link",
+      "access"
+     ],
+     "settings": {
+      "code_hint": "#link",
+      "addresses": [
+       "play.example.com",
+       "play.example.com:25570"
+      ],
+      "offline_after_seconds": 300
+     }
+    }
+   }
+  },
+  {
+   "name": "ack",
+   "from": "game",
+   "message": {
+    "type": "ack",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "at": "2027-01-01T21:00:00Z",
+    "data": {
+     "ids": [
+      "00000000-0000-4000-8000-000000000003"
+     ]
+    }
+   }
+  },
+  {
+   "name": "server.started",
+   "from": "game",
+   "message": {
+    "type": "server.started",
+    "id": "00000000-0000-4000-8000-000000000005",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {}
+   }
+  },
+  {
+   "name": "server.stopping",
+   "from": "game",
+   "message": {
+    "type": "server.stopping",
+    "id": "00000000-0000-4000-8000-000000000006",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {}
+   }
+  },
+  {
+   "name": "players.online",
+   "from": "game",
+   "message": {
+    "type": "players.online",
+    "id": "00000000-0000-4000-8000-000000000007",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "players": [
+      {
+       "name": "Ana_Builder",
+       "id": "11111111-1111-4111-8111-111111111111",
+       "kind": "java"
+      },
+      {
+       "name": "Bia",
+       "id": "22222222-2222-4222-8222-222222222222",
+       "kind": "bedrock"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "player.joined",
+   "from": "game",
+   "message": {
+    "type": "player.joined",
+    "id": "00000000-0000-4000-8000-000000000008",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     }
+    }
+   }
+  },
+  {
+   "name": "player.left",
+   "from": "game",
+   "message": {
+    "type": "player.left",
+    "id": "00000000-0000-4000-8000-000000000009",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     }
+    }
+   }
+  },
+  {
+   "name": "player.died",
+   "from": "game",
+   "message": {
+    "type": "player.died",
+    "id": "00000000-0000-4000-8000-000000000010",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     },
+     "text": "Ana_Builder caiu de um lugar alto"
+    }
+   }
+  },
+  {
+   "name": "chat.from_game",
+   "from": "game",
+   "message": {
+    "type": "chat.from_game",
+    "id": "00000000-0000-4000-8000-000000000011",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     },
+     "text": "oi @everyone **olha** a base 🏰"
+    }
+   }
+  },
+  {
+   "name": "chat.from_discord",
+   "from": "bot",
+   "message": {
+    "type": "chat.from_discord",
+    "id": "00000000-0000-4000-8000-000000000012",
+    "at": "2027-01-01T21:00:00Z",
+    "data": {
+     "author": "João",
+     "text": "/op Ana §4oi @a https://example.com",
+     "attachments": 1
+    }
+   }
+  },
+  {
+   "name": "notice",
+   "from": "game",
+   "message": {
+    "type": "notice",
+    "id": "00000000-0000-4000-8000-000000000013",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "source": "example_mod",
+     "title": "Evento",
+     "text": "O chefe apareceu"
+    }
+   }
+  },
+  {
+   "name": "command.announce",
+   "from": "bot",
+   "message": {
+    "type": "command.announce",
+    "id": "00000000-0000-4000-8000-000000000014",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "text": "Reinício em 5 minutos"
+    }
+   }
+  },
+  {
+   "name": "command.announce: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000015",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000014",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.kick",
+   "from": "bot",
+   "message": {
+    "type": "command.kick",
+    "id": "00000000-0000-4000-8000-000000000016",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "player": {
+      "name": "Ana_Builder"
+     },
+     "reason": "Ausente"
+    }
+   }
+  },
+  {
+   "name": "command.kick: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000017",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000016",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.kick, player not online",
+   "from": "bot",
+   "message": {
+    "type": "command.kick",
+    "id": "00000000-0000-4000-8000-000000000018",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "player": {
+      "name": "Ninguem"
+     },
+     "reason": "Ausente"
+    }
+   }
+  },
+  {
+   "name": "command.kick, player not online: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000019",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000018",
+    "data": {
+     "ok": false,
+     "error": {
+      "code": "player_offline"
+     }
+    }
+   }
+  },
+  {
+   "name": "command.ban",
+   "from": "bot",
+   "message": {
+    "type": "command.ban",
+    "id": "00000000-0000-4000-8000-000000000020",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111"
+     },
+     "reason": "Trapaça \"x-ray\"",
+     "until": "2027-01-08T21:00:00Z"
+    }
+   }
+  },
+  {
+   "name": "command.ban: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000021",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000020",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.unban",
+   "from": "bot",
+   "message": {
+    "type": "command.unban",
+    "id": "00000000-0000-4000-8000-000000000022",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111"
+     }
+    }
+   }
+  },
+  {
+   "name": "command.unban: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000023",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000022",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.mute",
+   "from": "bot",
+   "message": {
+    "type": "command.mute",
+    "id": "00000000-0000-4000-8000-000000000024",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111"
+     },
+     "reason": "Spam",
+     "until": null
+    }
+   }
+  },
+  {
+   "name": "command.mute: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000025",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000024",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.unmute",
+   "from": "bot",
+   "message": {
+    "type": "command.unmute",
+    "id": "00000000-0000-4000-8000-000000000026",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111"
+     }
+    }
+   }
+  },
+  {
+   "name": "command.unmute: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000027",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000026",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.rename",
+   "from": "bot",
+   "message": {
+    "type": "command.rename",
+    "id": "00000000-0000-4000-8000-000000000028",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "player": {
+      "name": "Ana_Builder"
+     },
+     "shown_name": "Ana"
+    }
+   }
+  },
+  {
+   "name": "command.rename: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000029",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000028",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.save",
+   "from": "bot",
+   "message": {
+    "type": "command.save",
+    "id": "00000000-0000-4000-8000-000000000030",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a"
+    }
+   }
+  },
+  {
+   "name": "command.save: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000031",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000030",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "command.run",
+   "from": "bot",
+   "message": {
+    "type": "command.run",
+    "id": "00000000-0000-4000-8000-000000000032",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "by": "staff-7f3a",
+     "line": "time set day"
+    }
+   }
+  },
+  {
+   "name": "command.run: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000033",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000032",
+    "data": {
+     "ok": true,
+     "value": {
+      "output": "Set the time to 1000",
+      "cut": false
+     }
+    }
+   }
+  },
+  {
+   "name": "punishments",
+   "from": "bot",
+   "message": {
+    "type": "punishments",
+    "id": "00000000-0000-4000-8000-000000000034",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "bans": [
+      {
+       "player": {
+        "name": "Caio",
+        "id": "33333333-3333-4333-8333-333333333333"
+       },
+       "reason": "Trapaça",
+       "until": null
+      }
+     ],
+     "mutes": []
+    }
+   }
+  },
+  {
+   "name": "link.code",
+   "from": "game",
+   "message": {
+    "type": "link.code",
+    "id": "00000000-0000-4000-8000-000000000035",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     }
+    }
+   }
+  },
+  {
+   "name": "link.code: result",
+   "from": "bot",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000036",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000035",
+    "data": {
+     "ok": true,
+     "value": {
+      "code": "K7QF-2MXD",
+      "expires_at": "2027-01-01T21:10:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "link.confirmed",
+   "from": "bot",
+   "message": {
+    "type": "link.confirmed",
+    "id": "00000000-0000-4000-8000-000000000037",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     },
+     "language": "pt-BR"
+    }
+   }
+  },
+  {
+   "name": "player.info",
+   "from": "bot",
+   "message": {
+    "type": "player.info",
+    "id": "00000000-0000-4000-8000-000000000038",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder"
+     }
+    }
+   }
+  },
+  {
+   "name": "player.info: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000039",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000038",
+    "data": {
+     "ok": true,
+     "value": {
+      "player": {
+       "name": "Ana_Builder",
+       "id": "11111111-1111-4111-8111-111111111111",
+       "kind": "java"
+      },
+      "online_id": null,
+      "offline_id": "44444444-4444-3444-8444-444444444444",
+      "skin_url": null,
+      "client": "forge"
+     }
+    }
+   }
+  },
+  {
+   "name": "player.inventory",
+   "from": "bot",
+   "message": {
+    "type": "player.inventory",
+    "id": "00000000-0000-4000-8000-000000000040",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder"
+     },
+     "which": "ender_chest"
+    }
+   }
+  },
+  {
+   "name": "player.inventory: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000041",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000040",
+    "data": {
+     "ok": true,
+     "value": {
+      "items": [
+       {
+        "slot": 0,
+        "id": "minecraft:diamond_sword",
+        "amount": 1,
+        "name": "Espada",
+        "enchantments": [
+         {
+          "id": "minecraft:sharpness",
+          "level": 5
+         }
+        ]
+       }
+      ],
+      "cut": false
+     }
+    }
+   }
+  },
+  {
+   "name": "player.location",
+   "from": "bot",
+   "message": {
+    "type": "player.location",
+    "id": "00000000-0000-4000-8000-000000000042",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder"
+     }
+    }
+   }
+  },
+  {
+   "name": "player.location: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000043",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000042",
+    "data": {
+     "ok": true,
+     "value": {
+      "world": "minecraft:overworld",
+      "x": 120.5,
+      "y": 64,
+      "z": -33.2
+     }
+    }
+   }
+  },
+  {
+   "name": "player.stats",
+   "from": "bot",
+   "message": {
+    "type": "player.stats",
+    "id": "00000000-0000-4000-8000-000000000044",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder"
+     }
+    }
+   }
+  },
+  {
+   "name": "player.stats: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000045",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000044",
+    "data": {
+     "ok": true,
+     "value": {
+      "level": 30,
+      "health": 20,
+      "max_health": 20,
+      "food": 18,
+      "mode": "survival"
+     }
+    }
+   }
+  },
+  {
+   "name": "map.watch",
+   "from": "bot",
+   "message": {
+    "type": "map.watch",
+    "id": "00000000-0000-4000-8000-000000000046",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "seconds": 60
+    }
+   }
+  },
+  {
+   "name": "map.watch: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000047",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000046",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "map.positions",
+   "from": "game",
+   "message": {
+    "type": "map.positions",
+    "id": "00000000-0000-4000-8000-000000000048",
+    "at": "2027-01-01T21:00:00Z",
+    "data": {
+     "players": [
+      {
+       "name": "Ana_Builder",
+       "world": "minecraft:overworld",
+       "x": 120,
+       "y": 64,
+       "z": -33
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "player.transfer",
+   "from": "bot",
+   "message": {
+    "type": "player.transfer",
+    "id": "00000000-0000-4000-8000-000000000049",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder"
+     },
+     "to": {
+      "server_id": "creative",
+      "proxy_name": "creative",
+      "host": "play.example.com",
+      "port": 25565
+     }
+    }
+   }
+  },
+  {
+   "name": "player.transfer: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000050",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000049",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "player.transfer, platform cannot",
+   "from": "bot",
+   "message": {
+    "type": "player.transfer",
+    "id": "00000000-0000-4000-8000-000000000051",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder"
+     },
+     "to": {
+      "server_id": "creative"
+     }
+    }
+   }
+  },
+  {
+   "name": "player.transfer, platform cannot: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000052",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000051",
+    "data": {
+     "ok": false,
+     "error": {
+      "code": "not_supported"
+     }
+    }
+   }
+  },
+  {
+   "name": "ranks.set",
+   "from": "bot",
+   "message": {
+    "type": "ranks.set",
+    "id": "00000000-0000-4000-8000-000000000053",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     },
+     "ranks": [
+      "supporter"
+     ]
+    }
+   }
+  },
+  {
+   "name": "ranks.set: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000054",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000053",
+    "data": {
+     "ok": true,
+     "value": {}
+    }
+   }
+  },
+  {
+   "name": "delivery.apply",
+   "from": "bot",
+   "message": {
+    "type": "delivery.apply",
+    "id": "00000000-0000-4000-8000-000000000055",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "result",
+    "data": {
+     "delivery_id": "55555555-5555-4555-8555-555555555555",
+     "player": {
+      "name": "Ana_Builder",
+      "id": "11111111-1111-4111-8111-111111111111",
+      "kind": "java"
+     },
+     "parts": [
+      {
+       "kind": "item",
+       "id": "minecraft:cake",
+       "amount": 1,
+       "name": "Bolo da temporada"
+      },
+      {
+       "kind": "permission",
+       "node": "homes.extra",
+       "until": "2027-02-01T00:00:00Z"
+      },
+      {
+       "kind": "command",
+       "line": "title Ana_Builder title {\"text\":\"Obrigado\"}"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "delivery.apply: result",
+   "from": "game",
+   "message": {
+    "type": "result",
+    "id": "00000000-0000-4000-8000-000000000056",
+    "at": "2027-01-01T21:00:00Z",
+    "reply_to": "00000000-0000-4000-8000-000000000055",
+    "data": {
+     "ok": true,
+     "value": {
+      "state": "pending",
+      "reason": "inventory_full"
+     }
+    }
+   }
+  },
+  {
+   "name": "delivery.state",
+   "from": "game",
+   "message": {
+    "type": "delivery.state",
+    "id": "00000000-0000-4000-8000-000000000057",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "delivery_id": "55555555-5555-4555-8555-555555555555",
+     "state": "applied"
+    }
+   }
+  },
+  {
+   "name": "delivery.state, failed",
+   "from": "game",
+   "message": {
+    "type": "delivery.state",
+    "id": "00000000-0000-4000-8000-000000000058",
+    "at": "2027-01-01T21:00:00Z",
+    "expects": "ack",
+    "data": {
+     "delivery_id": "55555555-5555-4555-8555-555555555555",
+     "state": "failed",
+     "reason": "unknown_item"
+    }
+   }
+  }
+ ]
+}

@@ -1,63 +1,53 @@
-# ADR-0001: Architecture and stack
+# ADR-0001: One universal jar
 
-- **Status:** Proposed (to confirm in the development-plan phase)
-- **Author:** Regente (Maestro), 2026-12-05
-- **Specs:** `docs/empirelink.md`, `docs/platforms.md`, `docs/features.md`
-- **Risk:** High (login, EmpireLink credentials, item delivery, publication)
+- **Status:** accepted by the owner, 2027-01-01. Replaces the proposal of 2026-12-05 (one file per loader).
+- **Changes to this page** need the owner. How to carry it out is the developer's choice.
 
-## Context
+## Decision
 
-EmpireCraft is the game side of EmpireBot for Minecraft. It must serve several platforms, because each community
-project (a modpack, a Paper server, a Bedrock server) serves its own audience and picks its own platform and
-Minecraft version. In-game login through the mod or plugin is essential for the community; Discord approval is only a
-fallback. The game side always dials the bot (EmpireLink); RCON is used only for what only RCON can do.
+1. **One published `.jar`** runs on every platform and version in the [roadmap](../../ROADMAP.md): mod loaders, plugin
+   servers, hybrids and proxies. It holds everyone's code and the code they share, finds out the loader and version, and
+   runs only what belongs there.
+2. **Three layers:** a core shared by all, without any Minecraft or loader class; code shared by a family or a range of
+   versions; and a thin adapter per platform and version. They are built in that order.
+3. **The core is Java 8 bytecode and uses only the Java 8 API**, because Minecraft 1.7.10 and 1.12.2 run on Java 8. So
+   no `java.net.http` and no Ed25519 from the JDK. Each adapter uses the Java of its version.
+4. **Java and Gradle.** Mod id `empirecraft`, package `org.empirecommunity.empirecraft`.
+5. **EmpireLink is JSON over WebSocket**, opened by the game side ([contract](../contracts/empirelink.md)).
+6. **Licence GPL-3.0-only.** Every library inside the `.jar` is compatible with it and relocated, so it cannot clash with
+   the same library in another mod or plugin.
+7. **Published in GitHub Releases.** Any other site is a later decision of the owner.
+8. Bedrock Dedicated Server cannot load a `.jar`. Its add-on stays planned as a separate piece, after this one. Until then
+   Bedrock players come in through Geyser and Floodgate.
 
-Decided by the owner: three pieces (Java mods, Paper plugin, Bedrock add-on), GPL-3.0, publication on Modrinth,
-Bedrock players linked once by a one-time code (Xbox-authenticated, no password).
+## Why
 
-## Decision (proposed)
+One file removes the most common mistake of whoever installs it: picking the wrong one. It also means one release, one
+changelog and one thing to test. The price is a build that is harder to put together, and that price is paid once.
 
-1. **Language and build:** Java and Gradle for mods and the plugin; TypeScript for the Bedrock add-on. The Java
-   version follows the target platform (Java 25 for Minecraft 26.3, checked 2026-12-07); `common` compiles for the
-   lowest version that the supported platforms require. Versions of Gradle, loaders and later Minecraft targets are
-   **verified with current docs** when used ([platforms](../platforms.md)).
-2. **Shared core:** a loader-independent `common` module holds EmpireLink client, message model, reconnect and queue,
-   login state machine, link-code logic and delivery bookkeeping. It has no Minecraft dependency, so it is
-   unit-testable without a game.
-3. **Per-platform modules** are thin adapters over `common`: Fabric, Forge, NeoForge, Paper.
-4. **Paper plugin** uses the Floodgate API to recognise Bedrock players who join through Geyser. They link by
-   one-time code, not password.
-5. **Bedrock BDS add-on** uses the Script API and talks to the bot over the add-on's own network access. It is a
-   separate TypeScript project and speaks the same EmpireLink messages.
-6. **Client side:** a client mod is part of the Forge/NeoForge/Fabric pieces where the login design needs it
-   (device key, no typing). Plugin-only servers fall back to a password or one-time code.
+## How the file is put together
 
-### Multi-loader approach: options
+What is fixed is the result, not the recipe:
 
-| Option | Pros | Cons |
-|---|---|---|
-| A. Architectury (shared code plus loader modules) | Mature, one common API layer for Fabric/Forge/NeoForge | Extra abstraction; tied to its release cadence; version coverage varies |
-| B. Stonecutter (one source tree, many Minecraft versions, with preprocessing) | Good for many Minecraft versions from one source | Preprocessor comments make code harder to read; per-version breakage still manual |
-| C. Separate modules per loader over a `common` module, no framework | Plain Gradle, easy to read, no framework lock-in; each loader uses its own docs | More duplicated adapter code; each Minecraft version is its own effort |
+- Each adapter has its own package, so nothing collides and nothing has to be renamed when joining.
+- One entry class per loader, in Java 8 bytecode, that picks the adapter by version without loading the others.
+- The platform reads its own descriptor and is not disturbed by those of the others.
+- Starts once, also where the same file is seen as mod and as plugin.
+- The final file is the one that is signed, attested, tested and published.
 
-**Recommendation: C**, with `common` kept free of Minecraft types so the duplicated part stays small. Start with the
-platform of the first community project only. Reconsider B if several Minecraft versions must be supported from the
-same code. All claims about these tools are **to verify at the scaffold**.
+**Merging tools:** the developer may use one if the result contains no code under a licence that conflicts with GPL-3.0.
+Checked in the source on 2027-01-01: Forgix 2.0.0 `mergeVersions` copies its own classes, under PolyForm Shield 1.0.0,
+into the result whenever there is Forge or NeoForge. That file could not be published under the GPL, so it is not used.
 
-### Supported Minecraft versions
+## Risks to prove first
 
-Not fixed here. They are chosen per community project, recorded in `docs/platforms.md` when a project asks, and
-limited to what the loaders and Geyser/Floodgate support at that time.
+The first issues exist to answer these, before any feature is written. The facts behind them are in
+[platforms.md](../platforms.md#facts-that-shape-the-file).
 
-## Consequences
+1. **Old loaders read every class in the file.** One made for a newer Java can make them refuse the whole `.jar`.
+2. **Paper 1.20.5 to 1.21.11 rewrites plugins** and breaks on classes of Java 25, unless the file says it does not need it.
+3. **Hybrids may start it twice**, when a copy is in `mods` and another in `plugins`.
+4. **Several build tools in one Gradle build.** They need different versions of Gradle and Java.
 
-- One protocol implementation (`common`) to test and review; High-risk code lives there.
-- Each new platform or version is an adapter, not a rewrite.
-- The TypeScript add-on duplicates the protocol client; keep a shared message specification in `docs/empirelink.md`
-  and test both against the same fake bot.
-- GPL-3.0 applies: all dependencies must be compatible.
-- Open questions, each with the point where it must be answered ([plan](../plan.md)):
-  - whether a Velocity or proxy module is needed: before the Paper plugin (T-52);
-  - how the client mod stores its device key per operating system: before the client mod (T-51);
-  - Modrinth project layout (one project or one per piece): before the first release
-    ([project structure](../project-structure.md#release-to-modrinth)).
+If one of them cannot be solved, the owner decides what gives way: a version leaves the list, or an old range gets its own
+file. The developer brings the evidence, not the decision.

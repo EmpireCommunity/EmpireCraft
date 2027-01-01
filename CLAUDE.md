@@ -1,5 +1,5 @@
 # CLAUDE.md
 
-The rules for this repository are in [AGENTS.md](AGENTS.md); read and follow them. Answer the owner in Portuguese (pt-BR).
+The rules of this repository are in [AGENTS.md](AGENTS.md). Read and follow them.
 
 @AGENTS.md

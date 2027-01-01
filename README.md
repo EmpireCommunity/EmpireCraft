@@ -1,58 +1,47 @@
 # EmpireCraft
 
-The Minecraft side of **EmpireBot**, the Discord bot of [EmpireCommunity](https://empirecommunity.org).
-EmpireCraft connects game servers and players to the bot: in-game login, account link, whitelist, chat relay, staff
-tools, player lookups, transfers between servers and delivery of benefits and items.
+One `.jar` that connects a Minecraft server to **EmpireBot**, the Discord bot of
+[EmpireCommunity](https://empirecommunity.org). The same file works as a mod, a plugin and a proxy plugin, in every loader
+and version in the [roadmap](ROADMAP.md).
 
-**Status: planning.** This repository holds documentation only. There is no code, build or release yet. The
-development plan is approved: see [docs/plan.md](docs/plan.md).
+**Status: starting.** The plan and the documents are ready, the code begins now, and there is nothing to download yet.
 
-## Three pieces
+## What it does
 
-| Piece | What it is | Serves |
-|---|---|---|
-| Java mods | One mod per loader: Forge, NeoForge, Fabric. Server side, and client side where the design needs it | Modpack and modded servers (Java Edition) |
-| Paper plugin | Plugin for Paper and its forks. Works with Geyser and Floodgate | Plugin servers (Java Edition), and Bedrock players who join through Geyser |
-| Bedrock add-on | Behavior-pack add-on for the Bedrock Dedicated Server, written with the Script API | Bedrock dedicated servers |
+- **Login in the game**, before the world, with nothing to type for whoever has the mod.
+- **Chat** between the game and Discord, both ways.
+- **Staff commands** from Discord: announce, kick, ban, mute, rename, save.
+- **One identity:** the game name belongs to a Discord member, and leaving the community ends access.
+- **Player lookup, transfer between servers, and delivery** of ranks, benefits and items.
 
-## Supported platforms
+Details and acceptance tests: [docs/features.md](docs/features.md).
 
-Forge, NeoForge, Fabric, Paper (with Geyser and Floodgate for Bedrock players) and Bedrock Dedicated Server.
-Minecraft versions are chosen per community project, because each project serves its own audience. See
-[docs/platforms.md](docs/platforms.md).
+## Where it runs
 
-## Relation to EmpireBot
+Forge, NeoForge, Fabric and Quilt; Spigot, Paper, Purpur, Pufferfish and Folia; Arclight, Youer and Mohist; Velocity and
+BungeeCord. Bedrock players enter through Geyser and Floodgate. Not every platform can do everything:
+[docs/platforms.md](docs/platforms.md) says what each one can.
 
-EmpireBot is a private bot used only by EmpireCommunity. EmpireCraft is public. Every piece talks to the bot over
-**EmpireLink**: the game side opens a connection to the bot, and each community server has its own credential. RCON is
-used only for what only RCON can do. The game-side requirements of the protocol are documented here in
-[docs/empirelink.md](docs/empirelink.md); the protocol itself is designed together with the bot.
+It only connects to servers of EmpireCommunity, which receive a credential. Without one it stays quiet and changes nothing.
 
-Bedrock players are authenticated by Xbox. They link their account once with a one-time code and need no password.
+## For who develops
 
-EmpireCraft replaces BedrockBridge ("MineBot") for the community.
-
-## Documentation
-
-| Doc | Content |
+| Read | To know |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Rules for humans and agents working here |
-| [docs/plan.md](docs/plan.md) | Plan and roadmap |
-| [docs/adr/0001-architecture-and-stack.md](docs/adr/0001-architecture-and-stack.md) | Proposed architecture and stack |
-| [docs/empirelink.md](docs/empirelink.md) | EmpireLink requirements, game-side view |
-| [docs/platforms.md](docs/platforms.md) | Platform matrix and how a project picks one |
-| [docs/features.md](docs/features.md) | Features the game side must provide |
-| [docs/project-structure.md](docs/project-structure.md) | Proposed layout, tests, release, Claude Code plugins |
+| [AGENTS.md](AGENTS.md) | the rules, for people and agents |
+| [docs/goals.md](docs/goals.md) | what we want, who decides, what finished means |
+| [ROADMAP.md](ROADMAP.md) | order of the work and what is done (in Portuguese) |
+| [docs/features.md](docs/features.md) | every feature with its acceptance tests |
+| [docs/rules.md](docs/rules.md) | rules that cannot be broken |
+| [docs/platforms.md](docs/platforms.md) | what each platform can do |
+| [docs/project-structure.md](docs/project-structure.md) | modules, tests, build and releases |
+| [docs/contracts/empirelink.md](docs/contracts/empirelink.md) | how it talks to the bot |
+| [docs/adr/0001](docs/adr/0001-architecture-and-stack.md) | why a single file |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | how to send a pull request |
+| [SECURITY.md](SECURITY.md) | how to report a vulnerability |
 
-## Distribution
-
-Releases will be published on Modrinth.
+EmpireCraft is developed with the help of AI agents. People review every change before it is merged.
 
 ## License
 
-[GPL-3.0](LICENSE). Every dependency must be GPL-3.0-compatible.
-
-## Links
-
-- Website: https://empirecommunity.org
-- Discord: https://empirecommunity.org/discord
+[GPL-3.0](LICENSE).

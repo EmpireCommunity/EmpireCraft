@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a feature or a rule change.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Never paste credentials, addresses, passwords, codes or player data.
+        [Report vulnerabilities privately](https://github.com/EmpireCommunity/EmpireCraft/security/advisories/new).
+  - type: textarea
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What should change and why? Include any relevant GR ids.
+    validations:
+      required: true
