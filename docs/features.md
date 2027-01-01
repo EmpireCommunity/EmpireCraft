@@ -118,7 +118,8 @@ The player proves who they are **before** receiving anything of the world (GR-20
 
 - One session per name (GR-11). Up to 5 devices (GR-38). Waiting times after failures come from the bot (GR-39).
 - A device removed in Discord stops working at once, or when the bot is back if it was away.
-- The client mod works on any server without EmpireCraft and does nothing there.
+- The client mod is optional (GR-34), and a client without it is never refused for that (GR-41). It works on any server without
+  EmpireCraft and does nothing there.
 - **Fails:** bot away: GR-51 to GR-53. Player takes too long: leaves with a message that says what to do.
 
 Tests: `93.1` **a client that has not logged in receives no position, inventory, chunk, entity or player list, checked
@@ -127,7 +128,9 @@ after it · `93.4` a copied answer from an earlier login is refused · `93.5` sa
 bot away for 5 minutes: registered device enters, staff and passwords do not, and after 6 hours nobody does · `93.7`
 password and code never in the log, chat or another plugin's events · `93.8` staff without a valid code do not enter ·
 `93.9` removed device is refused · `93.11` a signature made for another address is refused · `93.12` after a restart
-without the bot nobody enters · `93.13` a typed code lets in only who was shown it · `93.10` the key is in the user's folder and survives changing the modpack.
+without the bot nobody enters · `93.13` a typed code lets in only who was shown it · `93.10` the key is in the user's folder and survives changing the
+modpack · `93.14` a client of the same modpack without EmpireCraft enters by the code, and the same client with it enters with nothing to
+type.
 
 ## 87 · Player lookup
 

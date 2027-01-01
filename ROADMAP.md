@@ -42,12 +42,13 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 * [ ] **Plugins**: Spigot, Paper, Purpur, Pufferfish e Folia
 * [ ] **Proxies**: Velocity e BungeeCord
 * [ ] **Híbridos**: Arclight, Youer e Mohist, que leem o `.jar` como mod em `mods` e como plugin em `plugins`
-* [ ] **Mod no cliente**: chave do dispositivo e login automático
+* [ ] **Mod no cliente** *(opcional para o jogador)*: chave do dispositivo e login automático. O lado do servidor funciona sozinho
 * [ ] **Faixas de versão**: o que muda junto entre versões do Minecraft (segurar o jogador antes do mundo, janelas do jogo, transferência entre servidores)
 
 ### C. Uma versão de cada vez
 > O desenvolvedor escolhe por qual versão começar e a ordem das próximas. Uma caixa das listas abaixo só é marcada quando
 > o `.jar` publicado inicia naquela versão no CI e as funcionalidades que a plataforma permite passam nos testes de aceite.
+> Ele escolheu começar pelo **Fabric 1.20.1**, primeiro o lado do servidor.
 > As caixas da `1.7.10`, da `1.12.2` e da `1.16.5` ficam para a etapa D.
 
 ### D. Por último: o arquivo do Java 8

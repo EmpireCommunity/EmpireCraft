@@ -13,13 +13,14 @@ The EmpireBot side is built by the EmpireBot team. Everything inside the `.jar` 
 
 1. **One source, one file per Java version.** Each file runs on every loader, server and proxy of its Minecraft versions
    ([ADR-0001](adr/0001-architecture-and-stack.md)), works out where it is and runs only the code for that place.
-2. **Enter without effort, and without impostors.** A member with our mod enters with nothing to type. **Every platform accepts paid and unpaid
+2. **Enter without effort, and without impostors.** The server side is enough. A member who also has our mod on the computer enters with nothing to type. **Every platform accepts paid and unpaid
    accounts**, and nobody enters with the name of someone else.
 3. **Discord and the game are one place.** Chat goes both ways, staff act from Discord, and leaving the community ends
    access everywhere.
 4. **Value arrives once.** A benefit or an item reaches the player exactly as sent, never twice.
 5. **The server never suffers.** A slow or absent bot does not freeze the game or remove who is playing.
-6. **Modpacks and plugins stay free.** EmpireCraft lives beside other mods and plugins and demands nothing from them.
+6. **Modpacks and plugins stay free.** EmpireCraft lives beside other mods and plugins and demands nothing from them. A modpack does not
+   need to include it.
 
 ## What we do not want
 

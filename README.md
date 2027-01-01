@@ -7,7 +7,7 @@ file per Java version, and each one works as a mod, a plugin and a proxy plugin,
 
 ## What it does
 
-- **Login in the game**, before the world, with nothing to type for whoever has the mod.
+- **Login in the game**, before the world, with nothing to type for whoever also has the mod on the computer. That side is optional.
 - **Chat** between the game and Discord, both ways.
 - **Staff commands** from Discord: announce, kick, ban, mute, rename, save.
 - **One identity:** the game name belongs to a Discord member, and leaving the community ends access.
