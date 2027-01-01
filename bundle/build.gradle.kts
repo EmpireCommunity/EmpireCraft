@@ -11,7 +11,7 @@ val bundles = listOf(
 )
 
 // The packages that each file must hold, and no other, with their licence. A library enters here only after it is
-// relocated, with its own prefix: never a prefix that covers another.
+// relocated, with its own prefix (such as libs/<name>/, never under core/): never a prefix that covers another.
 val own = "org/empirecommunity/empirecraft"
 val packages = mapOf(
   17 to listOf("adapter/fabric/v1_20_1"),
