@@ -26,12 +26,12 @@ again when you get to a version, because loaders change.
 
 1. The proxy sees chat, joins and leaves, but not deaths. Modern clients sign their chat, which limits what a proxy may change.
 2. Announce, kick and ban. The rest belongs to the server behind it.
-3. There is no configuration phase before 1.20.2, so the player waits in the login phase. How each old version does it is
-   proved one by one.
+3. There is no configuration phase before 1.20.2. Forge 1.16.5 and 1.20.1, and Fabric, can hold the player in the login phase.
+   Forge 1.7.10 and 1.12.2 have no official way, only a deeper one in the network code, to be proved.
 4. Nothing custom can be exchanged with the client before the world. Put a proxy in front, or use the code.
-5. To be proved: what it lets through at login.
+5. For clients of 1.13 and later. Older ones cannot exchange anything custom at login.
 6. The game has dialogs from 1.21.6. Opening one before the world depends on the loader and is to be proved.
-7. It has a per-connection setting, but the rule is Velocity only (GR-35).
+7. It could, with a setting per connection, but the rule is Velocity only (GR-35).
 8. Floodgate exists for Fabric and NeoForge in the newest versions. There is none for Forge.
 9. The proxy knows the connection, not the world. The `.jar` in the server behind it answers.
 10. The transfer of the game exists from 1.20.5. In older versions, only behind a proxy.
@@ -54,14 +54,14 @@ the second has to notice the first.
 | 1.20.5 to 1.21.11 | 21 |
 | 26.1 and later | 25 |
 
-Velocity 3.5 needs Java 21, and 4.x needs 25. The names of the game's own classes also change: from 26.1 the game is published
+Velocity 3.5 needs Java 21, and 4.x needs 25. BungeeCord needs 17. The names of the game's own classes also change: from 26.1 the game is published
 without obfuscation, and before that each loader has its own names at run time. That is why each adapter is compiled for its
 version.
 
 ## Facts that shape the file
 
 - **Forge 1.7.10 and 1.12.2 read every `.class` of the file** and ignore the whole `.jar` if one cannot be read. They do not
-  skip any folder, and they cannot read classes newer than Java 8. So newer classes cannot be in the open: an inner `.jar`, for
+  skip any folder, `META-INF/versions` and `module-info.class` included, and they cannot read classes newer than Java 8. So newer classes cannot be in the open: an inner `.jar`, for
   example, is not read by them. Forge 1.16.5, 1.20.1 and NeoForge only skip the class they cannot read.
 - **1.7.10 also ignores a file whose manifest has `TweakClass` or `FMLCorePlugin`.**
 - **Forge keeps only one `@Mod` class per id, and NeoForge starts all of them.** One entry class for each of the two annotations,
@@ -72,8 +72,10 @@ version.
 - **Paper 1.20.5 to 1.21.11 rewrites plugins**, which breaks on Java 25 classes and removes signatures. The manifest line
   `paperweight-mappings-namespace: mojang` turns that off. When there is a `paper-plugin.yml`, Paper uses it and ignores
   `plugin.yml`.
+- **`api-version` in `plugin.yml` is `1.13`:** 1.16.5 refuses a newer one, and the later versions accept it. `paper-plugin.yml` has its own.
 - **Folia** only loads a plugin with `folia-supported: true`.
-- **Velocity** only looks for `velocity-plugin.json`, in the root of the file.
+- **Velocity** only looks for `velocity-plugin.json`, in the root of the file. **BungeeCord** prefers `bungee.yml` to `plugin.yml`.
+- **Knowing a hybrid:** Mohist calls itself Cauldron on 1.7.10, so look for a class of each one and not for the name.
 - **Inner `.jar` files:** Forge from 1.18.2, NeoForge, Fabric and Quilt load them, each in its own way. Forge 1.16.5 and older, plugin
   servers and proxies do not, so there the file has to open them by itself.
 - **Signing** is the last step. Any later change breaks it.
