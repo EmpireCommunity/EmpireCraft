@@ -136,6 +136,7 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 
 ### Pufferfish
 > **Fork de performance do Paper.** *Nota: Atualmente sem suporte à série 26.x (suporte vai até `1.21.10`).*
+> Hoje há versão para baixar da `1.21.10` e da `1.20.4`; não há da `1.21.7`, `1.21.4`, `1.21.1` e `1.20.1`.
 * [ ] **1.21.10** *(Mais recente suportada)*
 * [ ] **1.21.7**
 * [ ] **1.21.4**

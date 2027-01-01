@@ -28,8 +28,8 @@ confirm it.
 | GR-10 | The Discord account is the player's identity. A game name belongs to one member, and all Minecraft servers share the same names | decided |
 | GR-11 | One session per name at a time, across every community server. The bot says which session stays; the game side ends the other with a clear message | decided |
 | GR-12 | A name is linked with proof: a one-time code shown in the game and typed in Discord, or the reverse. Nobody links a name by only typing it | decided |
-| GR-13 | The bot gives the unique id (UUID) the player uses on the server. The game side never derives it from the typed name when login is on. A name that changes hands comes with another UUID, so the new holder inherits no inventory, position or permission | proposed |
-| GR-14 | When the bot reports that a name was released, the game side ends its session and clears what the server keeps by name and not by UUID: whitelist, operator list, permissions and pending actions. World and player files are kept, never deleted | proposed |
+| GR-13 | The bot gives the unique id (UUID) the player uses on the server. The game side never derives it from the typed name when login is on. A name that changes hands comes with another UUID, so the new holder inherits no inventory, position or permission | decided, default |
+| GR-14 | When the bot reports that a name was released, the game side ends its session and clears what the server keeps by name and not by UUID: whitelist, operator list, permissions and pending actions. World and player files are kept, never deleted | decided, default |
 | GR-15 | Bedrock players are authenticated by Xbox. They link once with a code and never have a password | decided |
 
 ## Access
