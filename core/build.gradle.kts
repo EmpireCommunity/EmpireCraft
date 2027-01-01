@@ -10,7 +10,10 @@ dependencies {
 
 tasks.compileJava { options.release = 17 }
 tasks.compileTestJava { options.release = 17 }
-tasks.test { useJUnitPlatform() }
+tasks.test {
+  useJUnitPlatform()
+  systemProperty("modId", providers.gradleProperty("modId").get())
+}
 
 // The core must also compile for the Java of each published file.
 val compileForNewerJava = listOf(21, 25).map { java ->
@@ -37,3 +40,11 @@ val checkCoreBoundary = tasks.register("checkCoreBoundary") {
 }
 
 tasks.check { dependsOn(compileForNewerJava, checkCoreBoundary) }
+
+// The classes for each Java, for the bundle.
+listOf(17 to tasks.compileJava, 21 to compileForNewerJava[0], 25 to compileForNewerJava[1]).forEach { (java, compile) ->
+  configurations.create("classes$java") {
+    isCanBeResolved = false
+    outgoing.artifact(compile.flatMap { it.destinationDirectory }) { builtBy(compile) }
+  }
+}

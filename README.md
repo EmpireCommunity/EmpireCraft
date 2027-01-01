@@ -33,8 +33,8 @@ cd EmpireCraft
 ./gradlew build
 ```
 
-On Windows use `gradlew.bat build`. The build compiles every module and runs the tests. It does not yet make the files to
-install: that is box A2 of the [roadmap](ROADMAP.md).
+On Windows use `gradlew.bat build`. The build compiles every module and runs the tests. It leaves one file per Java
+in `bundle/build/libs/`. They are not ready to install: they only log that they started, and no server was tested yet.
 
 Dependencies are locked and checksummed. After changing one, update both records and review the difference. Keep the
 old `gradle/verification-metadata.xml`: it holds checksums for the other operating systems too. When the Minecraft version

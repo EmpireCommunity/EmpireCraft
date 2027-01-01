@@ -1,0 +1,5 @@
+# This is a Gradle generated file for dependency locking.
+# Manual edits can break the build and are not advised.
+# This file is expected to be part of source control.
+# To regenerate this file, run: ./gradlew :bundle:dependencies --write-locks
+empty=core17,core21,core25,fabric-1.20.117,neoforge-1.21.121,paper-26.125,velocity-425

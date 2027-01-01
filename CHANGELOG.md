@@ -20,6 +20,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
+- One `.jar` per Java version (17, 21, 25), checked for unexpected files and for classes newer than its Java.
 - Project that builds: a core without any platform class, adapters for Fabric 1.20.1, NeoForge 1.21.1, Paper 26.1 and Velocity 4, and CI.
 - Roadmap with every supported platform and version (`ROADMAP.md`).
 - EmpireLink and login contracts, version 1, with example messages.

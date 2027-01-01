@@ -11,4 +11,10 @@ class EmpireCraftTest {
   void startMessageNamesThePlatform() {
     assertEquals("EmpireCraft started on Fabric", EmpireCraft.startMessage("Fabric"));
   }
+
+  /** NeoForge takes the id from the code, and the other descriptors from the build. */
+  @Test
+  void idIsTheOneTheDescriptorsUse() {
+    assertEquals(System.getProperty("modId"), EmpireCraft.ID);
+  }
 }
