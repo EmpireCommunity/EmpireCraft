@@ -19,6 +19,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Added
 
 - Roadmap with every supported platform and version (`ROADMAP.md`).
+- EmpireLink and login contracts, version 1, with example messages.
 - Goals, rules the game side obeys, and every feature with its acceptance tests (`docs/`).
 - What each platform can do, and the facts that shape the single file (`docs/platforms.md`).
 - Contributing and security guides, code owners, pull request and issue templates.

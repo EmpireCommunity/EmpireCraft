@@ -68,7 +68,8 @@
        "play.example.com",
        "play.example.com:25570"
       ],
-      "offline_after_seconds": 300
+      "offline_after_seconds": 300,
+      "login_at_proxy": false
      }
     }
    }
@@ -95,7 +96,8 @@
        "play.example.com",
        "play.example.com:25570"
       ],
-      "offline_after_seconds": 300
+      "offline_after_seconds": 300,
+      "login_at_proxy": false
      }
     }
    }
