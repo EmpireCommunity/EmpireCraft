@@ -23,6 +23,27 @@ BungeeCord. Paid and unpaid accounts enter everywhere, and Bedrock players enter
 
 It only connects to servers of EmpireCommunity, which receive a credential. Without one it stays quiet and changes nothing.
 
+## Building
+
+You need a JDK 25 (CI uses Temurin 25.0.5.1) and an internet connection. Gradle comes with the repository.
+
+```sh
+git clone https://github.com/EmpireCommunity/EmpireCraft.git
+cd EmpireCraft
+./gradlew build
+```
+
+On Windows use `gradlew.bat build`. The build compiles every module and runs the tests. It does not yet make the files to
+install: that is box A2 of the [roadmap](ROADMAP.md).
+
+Dependencies are locked and checksummed. After changing one, update both records and review the difference. Keep the
+old `gradle/verification-metadata.xml`: it holds checksums for the other operating systems too. When the Minecraft version
+or the mappings of Fabric change, update the two versions under `trusted-artifacts` in it.
+
+```sh
+./gradlew build --write-locks --write-verification-metadata sha256
+```
+
 ## For who develops
 
 | Read | To know |
