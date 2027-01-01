@@ -1,48 +1,37 @@
 # Project structure
 
-Status: proposed, to confirm in the development-plan phase. No build files exist yet.
+The modules below follow the three layers of [ADR-0001](adr/0001-architecture-and-stack.md). Names and divisions inside
+them are the developer's choice; the borders between them are not.
 
-## Layout
+| Folder | Holds | May depend on |
+|---|---|---|
+| `core/` | settings, texts, queue, EmpireLink client, rules of login, link, delivery and commands | Java 8 and its own relocated libraries |
+| `families/` | code for mods, plugins, proxies, hybrids, the client mod, or a range of versions | `core` and an API common to the family |
+| `adapters/` | one module per platform and version | its platform, `families`, `core` |
+| `bundle/` | joins everything in the published `.jar` | all |
+| `testing/` | fake bot, and the runs that start real servers and clients | the published `.jar` |
+| `docs/` | goals, rules, features, platforms, contracts, decisions | |
 
-```
-common/          loader-independent Java: EmpireLink client, messages, login state, link codes, delivery (no Minecraft types)
-fabric/          Fabric server and client mod (adapter over common)
-forge/           Forge mod
-neoforge/        NeoForge mod
-paper/           Paper plugin (Floodgate API for Bedrock players)
-bedrock-addon/   BDS add-on, TypeScript, Script API (own package.json)
-testing/         fake EmpireLink server and HeadlessMC test setups
-docs/            adr/, empirelink.md, platforms.md, features.md, project-structure.md
-```
+- `core` never sees a Minecraft, loader or server class. A check in the build makes it fail if it does.
+- Code moves up a layer when a second platform needs it, not before.
+- The fake bot answers with the [examples of the contract](contracts/empirelink.md). It is the only bot needed to work here.
 
-## Naming
+## Tests
 
-- Project name: EmpireCraft. Artifacts: `empirecraft-<platform>-<version>-mc<minecraft-version>`.
-- Java package root and mod id: to decide in the plan; one id across loaders.
-- Branches `type/short-name`; Conventional Commits; CHANGELOG entry in the PR.
+- `core`: unit tests, no game.
+- Platforms: CI starts a real server with the published `.jar`, and a client where the feature needs one, against the fake
+  bot. HeadlessMC starts servers and clients of most platforms without a screen.
+- The tests that matter are the [acceptance tests](features.md), a regression test per bug, and the rules of login,
+  delivery and commands. No tests that depend on the real clock or that only repeat the code.
 
-## Tests with HeadlessMC
+## Build and supply chain
 
-- Unit tests (JUnit) for `common`; no game needed.
-- Integration: HeadlessMC starts a headless client and server per loader, against the fake EmpireLink server, to check
-  that the mod loads, connects, holds a player until login and applies a delivery once.
-- The Bedrock add-on is tested with unit tests plus a BDS run.
-- CI runs unit tests first; integration runs are heavier. Versions of HeadlessMC and Minecraft: to verify at the scaffold.
+Needed from the first build file, before anything is published:
 
-## Release to Modrinth
-
-- Published only from an approved release, with the owner's OK each time; never from a branch build.
-- One Modrinth project per piece or one with several files: to decide before the first release.
-- Each file states loader and Minecraft versions; the CHANGELOG is the release note source.
-- Publishing credentials live in the CI secret store, never in the repository.
-
-## Claude Code plugins (project `enabledPlugins`)
-
-Set in `.claude/settings.json`.
-
-| Plugin | Use |
-|---|---|
-| `minecraft-modding` | Forge, NeoForge and Fabric modding skills: check loader APIs before assuming |
-| `paper-plugin-dev` | Paper plugin development skills: check Paper APIs before assuming |
-| `headlessmc` | Run and test Minecraft clients and servers headless |
-| `discord-dev` | Required for every agent that loads Claude Code plugins (others read the plugin's public repository): skill `discord-game-integration` for anything that reaches Discord; rules R1 to R19 for Discord-facing code |
+- Gradle wrapper checked in CI; dependencies locked and with checksums; no dynamic or `SNAPSHOT` versions.
+- Each dependency group comes from one declared repository. No `mavenLocal`.
+- Actions pinned by full commit SHA, with `contents: read`. Runs that start a game have no secrets.
+- The same commit gives the same `.jar`, byte by byte.
+- **Releases:** only from a tag, with the owner's OK each time. Building and publishing are separate jobs, the published
+  file carries an attestation, and the CHANGELOG is the text of the release.
+- File name: `empirecraft-<version>.jar`.

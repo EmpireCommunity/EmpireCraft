@@ -1,7 +1,8 @@
-# EmpireLink: game-side requirements
+# EmpireLink
 
-Status: requirements, written from the game side. The protocol is **designed in the development-plan phase together
-with EmpireBot**. This page says what the game side needs, not how bytes look. No addresses or ports belong here.
+> **Version 1 of the contract is being written and arrives here next**, with every message, an example of each, and the
+> errors. Until then this page lists what the contract has to cover. Boxes A1 to A7 of the [roadmap](../../ROADMAP.md) do
+> not depend on it.
 
 ## Connection model
 
@@ -14,7 +15,6 @@ with EmpireBot**. This page says what the game side needs, not how bytes look. N
   **not served**: they get no credential and there is no reduced mode.
 - The bot decides what each credential may do. The game side never declares its own permissions.
 - The connection is long-lived and bidirectional.
-- The Bedrock add-on and the Java side use the same message set.
 
 ## Reconnection and offline behavior
 

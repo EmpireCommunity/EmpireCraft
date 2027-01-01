@@ -6,17 +6,21 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
+- One universal `.jar` for every loader, server, proxy and version, with a shared core in Java 8 (ADR-0001, accepted).
+  It replaces one file per loader with NeoForge first.
+- The developer chooses which version comes first; the order is shared code, family code, then one version at a time.
+- Releases go to GitHub Releases. Publishing anywhere else is a later decision of the owner.
+- `AGENTS.md` is the one source of rules; the plan became the roadmap and the features with acceptance tests.
+- The Bedrock Dedicated Server add-on is a separate piece for later, since it cannot be part of a `.jar`.
 - Only community servers are served: servers that members create for themselves get no credential and there is no
-  reduced mode (EmpireLink requirements and platform notes).
-- First target recorded in the platform notes (NeoForge 26.3, then Paper with Geyser and Floodgate); the Java version
-  follows the target instead of a fixed Java 21.
+  reduced mode.
 - License changed from MIT to GPL-3.0.
 
 ### Added
 
-- Build hardening requirements as a prerequisite of the scaffold (`docs/plan.md`).
-- Plan and roadmap (`docs/plan.md`): NeoForge 26.3 first, Paper next.
+- Roadmap with every supported platform and version (`ROADMAP.md`).
+- Goals, rules the game side obeys, and every feature with its acceptance tests (`docs/`).
+- What each platform can do, and the facts that shape the single file (`docs/platforms.md`).
+- Contributing and security guides, code owners, pull request and issue templates.
+- Build and supply chain requirements (`docs/project-structure.md`).
 - Required Claude Code plugin `discord-dev` (project settings, marketplace, rules in `AGENTS.md`).
-- Project documentation: README, AGENTS.md, ADR-0001 (proposed architecture and stack), EmpireLink requirements,
-  platform matrix, feature map and proposed project structure.
-- Project editor, line-ending and ignore settings; Claude Code project plugins.

@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a problem you can reproduce.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Never paste credentials, addresses, passwords, codes or player data.
+        [Report vulnerabilities privately](https://github.com/EmpireCommunity/EmpireCraft/security/advisories/new).
+  - type: input
+    attributes:
+      label: EmpireCraft, Minecraft and platform versions
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true

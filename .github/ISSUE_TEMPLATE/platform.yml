@@ -1,0 +1,24 @@
+name: Platform or version request
+description: Request support for a new platform or version.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Never paste credentials, addresses, passwords, codes or player data.
+        [Report vulnerabilities privately](https://github.com/EmpireCommunity/EmpireCraft/security/advisories/new).
+  - type: input
+    attributes:
+      label: Platform and exact version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Minecraft version
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Why is support needed and what should work?
+    validations:
+      required: true

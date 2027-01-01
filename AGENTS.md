@@ -1,89 +1,69 @@
 # AGENTS.md
 
-Rules for any human or agent working in this repository. Status: planning, no application code. The architecture
-proposal is `docs/adr/0001-architecture-and-stack.md`; the game-side protocol requirements are `docs/empirelink.md`.
-The bot side lives in the private EmpireBot repository.
+The one source of rules for people and agents working here. Other files explain; this one and
+[docs/rules.md](docs/rules.md) bind.
 
-## Git and worktrees
+## Read first
 
-- The repository root stays on `main`. **Never write there**: no edits, no commits, no checkouts.
-- Work in a worktree created from the root, one per branch:
-  `git worktree add worktrees/<type>-<name> -b <type>/<name> <base>`.
-  The `worktrees/` folder is ignored by git.
-- Branch names are `type/short-name`. Commits follow Conventional Commits
-  (`feat fix docs style refactor perf test build ci chore revert`, optional scope). Merge commits.
-- Never push to `main`, never force-push, never rewrite shared history. Pushing a branch, opening PRs and merging
-  need the owner's OK. Releases, publishing to Modrinth, GitHub settings and anything touching credentials need the
-  owner's explicit OK each time.
-- Run `gitleaks git --pre-commit --staged --redact` before every commit.
-- **`.maestri/` is never committed.** It holds agent workspace data and is in `.gitignore`.
-
-## Public repository
-
-This repository is public. Never put in code, docs, tests, issues or PRs: IP addresses, ports, hostnames, internal
-paths, panel details, names of community staff, threat-model details or any credential. Write requirements and rules,
-not the infrastructure behind them.
-
-## Secrets
-
-- **Never a real EmpireLink credential** (or any token, key or password) in code, configs, tests, fixtures, docs,
-  comments, issues or PRs. Config files shipped with mods, plugins and add-ons carry **placeholders** only; the
-  server owner fills in the real value locally.
-- Never log a credential, a link code or a password. Do not print them in errors.
-- Use `.env.example` for any development variable. Real values never enter the repository.
-- An exposed secret blocks everything: rotate it first.
-
-## Risk map (task level follows the riskiest file touched)
-
-| Level | Paths and changes |
+| To | Read |
 |---|---|
-| **High** | In-game login and authentication (device keys, passwords, challenge-response, holding a player before login). Account link codes and the Bedrock one-time code flow. EmpireLink credential handling, connection and message authentication. Commands executed on a request from the bot (staff commands, console, whitelist). Item and benefit delivery (idempotency, acknowledgement, anything a player receives). Build, signing and publication to Modrinth. CI, build scripts, dependency manifests and lockfiles (supply chain). |
-| **Medium** | Bug fixes and behavior changes outside the High surfaces: chat relay formatting, read-only lookups, transfer between servers, per-platform compatibility fixes. |
-| **Low** | Docs without protocol or security claims, copy, assets, version bumps. |
+| Understand what we want | [docs/goals.md](docs/goals.md) |
+| Know what to do next | [ROADMAP.md](ROADMAP.md) (in Portuguese) and the open issues |
+| Build a feature | its section in [docs/features.md](docs/features.md), then [docs/rules.md](docs/rules.md) |
+| Support a platform or version | [docs/platforms.md](docs/platforms.md) |
+| Talk to the bot | [docs/contracts/empirelink.md](docs/contracts/empirelink.md) and [login.md](docs/contracts/login.md) |
+| Touch the build | [docs/adr/0001](docs/adr/0001-architecture-and-stack.md) and [docs/project-structure.md](docs/project-structure.md) |
 
-High risk needs a short contract, a threat model on the sensitive surface (kept out of the public text), tests on the
-risky paths, and one review each (architecture, tests, security) on the final commit. When in doubt, treat the change
-as High and tell the owner.
+## How we work
 
-## Stack rules (proposed in ADR-0001; not accepted yet)
+- The documents say **what** and **why**. How is the developer's choice, within the rules. If a document and a rule
+  disagree, the rule wins; if something is missing or looks wrong, open an issue instead of guessing.
+- Order: what all platforms share, then what a family or a range of versions shares, then one version at a time.
+- One subject per pull request, from a fork, as in [CONTRIBUTING.md](CONTRIBUTING.md). We review; only the owner merges.
+- Check the current documentation or source of a loader, server or library before using an API from memory, and say in the
+  pull request what was checked. Loaders change between versions.
+- A feature a platform cannot do goes in the [table](docs/platforms.md) and is reported as absent. Never half done.
 
-- Java and Gradle for the mods and the Paper plugin (Java 25 for the first target, Minecraft 26.3); TypeScript for the
-  Bedrock add-on (Script API).
-- Exact Minecraft, loader, Java and tool versions are **to verify with current docs** before use, never guessed.
-- Until the ADR is accepted and the scaffold task starts: no build files, no code, no CI.
-- Commit the Gradle wrapper and lockfiles; check license and maintenance before adding a dependency.
-- **Every dependency must be GPL-3.0-compatible.** Record the license of each new dependency in the PR.
+## Never
 
-## Check the docs before assuming APIs
+- Write a credential, password, code, key or token in code, tests, documents, issues or logs. Files shipped with the
+  `.jar` carry placeholders.
+- Put an address, port, host name, internal path, staff name or detail of a threat model in this repository. It is public.
+- Copy text or code from the private EmpireBot repository to here. If something is missing, ask for it in an issue.
+- Let a client into the world before login where login is on ([GR-20](docs/rules.md)).
+- Wait for the network on the game's main thread ([GR-82](docs/rules.md)).
+- Put code in the `.jar` whose licence conflicts with GPL-3.0.
+- Publish, tag, or change repository settings. Each of those needs the owner.
 
-Minecraft, loaders and Paper change often. Before using an API from memory, check current documentation. Use the
-Claude Code project plugins: the `minecraft-modding` skills for Forge, NeoForge and Fabric, and the
-`paper-plugin-dev` skills for Paper. For Geyser, Floodgate and the Bedrock Script API use their official docs
-(Context7 or the vendors' sites). Say in the PR what was checked.
+If a secret was exposed, stop and tell the owner first: it has to be changed.
+
+## Risk
+
+The riskiest file touched sets the level of the whole change.
+
+| Level | What | What the pull request needs |
+|---|---|---|
+| **High** | login, device keys, link code, credential and connection, staff commands, delivery, build, dependencies and release | the rules and acceptance tests it meets, tests of the ways it can go wrong, one review each of design and security |
+| **Medium** | other behaviour and bug fixes | a regression test per bug, one review |
+| **Low** | documents, texts, comments | CI green |
+
+If in doubt, treat it as High and say so.
+
+## Commits
+
+- Branches `type/short-name`; Conventional Commits (`feat fix docs style refactor perf test build ci chore revert`).
+- Never push to `main`, never force-push, never rewrite shared history. Merge commits only.
+- Run `gitleaks git --pre-commit --staged --redact` before each commit. CHANGELOG line in the same pull request.
+- Agent workspace folders (`.maestri/`) and `worktrees/` are never committed.
+
+## Words
+
+Say "contribution" and "supporter role", never donation or donor. Documents and code in English, the roadmap in Portuguese,
+texts for players in both.
 
 ## Claude Code plugins
 
-Project plugins are listed in `.claude/settings.json` (`enabledPlugins`; the marketplace is in
-`extraKnownMarketplaces`): `minecraft-modding`, `paper-plugin-dev` and `headlessmc` as above, and
-**`discord-dev@discord-development-plugin-cc`, required for every agent that loads Claude Code plugins**; other
-agents read the same skills and rules in the plugin's public repository (`EmpireCommunity/discord-development-plugin-cc`). Use its skill
-`discord-game-integration` whenever a piece touches Discord (chat relay, link codes, notices, EmpireLink messages
-that end up on Discord). Its rules R1 to R19 (skill `discord-app-architecture`) apply to anything Discord-facing; a
-recorded owner decision wins on a conflict. Agents never ask for, read, print or write a Discord token. Report plugin
-errors or gaps to the maintainers instead of working around them.
-
-## Testing
-
-Tests protect behavior. Cover: login and link flows, EmpireLink authentication and reconnection, idempotent delivery,
-command authorization, and real bug regressions (one test per bug). Pure rules get unit tests.
-
-- Mods and plugin: unit tests for pure logic; headless runs of a real client and server with **HeadlessMC** for
-  loader integration (the `headlessmc` plugin helps). A fake EmpireLink server stands in for the bot in tests.
-- Bedrock add-on: unit tests for pure TypeScript logic; a BDS run for integration.
-- No tests that depend on the real clock or `sleep`, no snapshot tests of structure.
-
-## CI and supply chain (when CI exists)
-
-- Actions pinned by full commit SHA; workflow permissions `contents: read`.
-- Dependency updates by a bot with a cooldown, no auto-merge. Frozen lockfile in CI.
-- Releases to Modrinth only from an approved release, never from a branch build, with the owner's OK.
+`.claude/settings.json` turns on `minecraft-modding`, `paper-plugin-dev`, `headlessmc` and `discord-dev`. The last one is
+required for every agent that loads Claude Code plugins; other agents read the same material in its public repository,
+`EmpireCommunity/discord-development-plugin-cc`. For what ends up on Discord, use its
+skill `discord-game-integration`. Agents never ask for, read or write a Discord token.
