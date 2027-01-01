@@ -6,8 +6,8 @@ another document or an issue disagrees with a rule here, the rule wins until the
 Words used here: **bot** is EmpireBot; **game side** is EmpireCraft (mod, plugin or proxy plugin); **player** is whoever
 connects to a game server; **member** is someone in the community's Discord; **staff** is a member the bot marks as staff.
 
-State: **decided** by the owner, or **proposed** and waiting for the owner's word. Build a proposed rule so that changing
-its number or switching it off is a setting sent by the bot, not a new release.
+State: **decided** by the owner; **decided, default**, where the bot can send another value, so a change is a setting and
+not a new release; or **proposed**, still waiting for a decision.
 
 ## Who decides
 
@@ -39,7 +39,7 @@ its number or switching it off is a setting sent by the bot, not a new release.
 | GR-21 | A linked member may enter. Leaving Discord, a ban or a revoked link removes access on every community server at once, including whoever is online | decided |
 | GR-22 | On a server in offline mode, whitelist and login are switched on together. A whitelist alone protects nothing there, because anyone can type a member's name | decided |
 | GR-23 | The order on a server is: chat relay and staff commands first, whitelist and login together later. Each one is switched on by the bot, separately | decided |
-| GR-24 | A refusal says the same thing for an unknown, banned or blocked name, and points to Discord. The reason goes only to the bot | proposed |
+| GR-24 | A refusal says the same thing for an unknown, banned or blocked name, and points to Discord. The reason goes only to the bot | decided, default |
 
 ## Login
 
@@ -53,8 +53,8 @@ its number or switching it off is a setting sent by the bot, not a new release.
 | GR-35 | Hybrid: on the platforms that can do it, a paid account already linked enters verified by Mojang, with nothing to type | decided |
 | GR-36 | Staff enter with a registered device plus a code typed in Discord, valid for 12 hours. Staff never enter with a password | decided |
 | GR-37 | The device key is kept in the player's user folder, outside the modpack, and never leaves the computer. Only its public half is sent | decided |
-| GR-38 | At most 5 devices per person, each removable from Discord. The limit is checked by the bot | proposed |
-| GR-39 | After repeated failures the bot suspends the name for some time and warns the staff. The game side only obeys the answer and the waiting time in it | proposed |
+| GR-38 | At most 5 devices per person, each removable from Discord. The limit is checked by the bot | decided, default |
+| GR-39 | After repeated failures the bot suspends the name for some time and warns the staff. The game side only obeys the answer and the waiting time in it | decided, default |
 | GR-40 | The password is never stored, cached or logged by the game side. It stays in memory only until it is sent | decided |
 
 ## When the bot is away
