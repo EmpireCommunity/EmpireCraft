@@ -38,6 +38,22 @@ again when you get to a version, because loaders change.
 9. The proxy knows the connection, not the world. The `.jar` in the server behind it answers.
 10. The transfer of the game exists from 1.20.5. In older versions, only behind a proxy.
 
+## With and without the client side
+
+The server side is enough on every platform (GR-34). **Today only the login changes:**
+
+| | With the client mod | Without it |
+|---|---|---|
+| Player entering | nothing to type, after the first code | game password in the dialog where there is one; otherwise a code typed in Discord at each login |
+| Bot away | a registered device still enters, within the limits of GR-51 to GR-53 | waits for the bot |
+| Staff entering | registered device, and a code typed in Discord every 12 hours | a code typed in Discord at every entry; never a password (GR-36) |
+| Chat, commands, whitelist, lookup, transfer, ranks and delivery | the same | the same |
+
+Bedrock players, and paid accounts behind Velocity, have their own way in and do not need the client mod. Where the platform cannot talk to
+the client mod (notes 4 and 5), everyone enters as in the last column.
+
+## Proxies, Folia and hybrids
+
 **With a proxy in front**, login is done at the proxy and the server behind accepts only who comes from it. The `.jar` of its Java
 goes in each, each with its own credential. The bot switches each feature on in only one of the two, so nothing arrives twice:
 login at the proxy; chat, deaths, lookups and delivery in the server. Velocity's secure forwarding needs help from another mod on Forge, NeoForge and Fabric; Forge 1.20.1 also needs

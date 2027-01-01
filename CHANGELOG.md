@@ -9,6 +9,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - One source and one `.jar` per Java version (17, 21, 25 and, last, 8), each for every loader, server and proxy of its Minecraft
   versions, with a shared core that starts at Java 17 (ADR-0001, accepted). It replaces one file per loader with NeoForge first.
 - The developer chooses which version comes first; the order is shared code, family code, then one version at a time.
+- The client mod is optional, always: the server side works alone and never refuses a client without it (GR-34, GR-41).
+  Staff without it enter by a code at every entry (GR-36).
 - Releases go to GitHub Releases. Publishing anywhere else is a later decision of the owner.
 - `AGENTS.md` is the one source of rules; the plan became the roadmap and the features with acceptance tests.
 - The Bedrock Dedicated Server add-on is a separate piece for later, since it cannot be part of a `.jar`.

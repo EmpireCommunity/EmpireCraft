@@ -63,7 +63,17 @@ texts for players in both.
 
 ## Claude Code plugins
 
-`.claude/settings.json` turns on `minecraft-modding`, `paper-plugin-dev`, `headlessmc` and `discord-dev`. The last one is
-required for every agent that loads Claude Code plugins; other agents read the same material in its public repository,
-`EmpireCommunity/discord-development-plugin-cc`. For what ends up on Discord, use its
-skill `discord-game-integration`. Agents never ask for, read or write a Discord token.
+`.claude/settings.json` turns them on. Trust this folder when Claude Code asks, or they are not installed.
+
+| Plugin | Use it for |
+|---|---|
+| `minecraft-modding` | mods: Fabric, Forge and NeoForge |
+| `paper-plugin-dev` | plugins: Paper and its forks |
+| `headlessmc` | starting servers and clients in tests, without a screen |
+| `discord-dev` | whatever reaches Discord: its skill `discord-game-integration` |
+
+- The first three come from `anthropic-plugin-directory`, the directory of Anthropic that Claude Code already knows. `discord-dev` comes from
+  our public repository, `EmpireCommunity/discord-development-plugin-cc`, and is required for every agent that loads Claude Code
+  plugins. Other agents read the same material there.
+- The versions of loaders, mappings and APIs in a skill can be old. Check the current documentation before using them.
+- Agents never ask for, read or write a Discord token.
