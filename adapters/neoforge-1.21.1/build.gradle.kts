@@ -19,7 +19,13 @@ repositories {
     filter {
       includeGroup("com.mojang")
       includeGroup("ca.weblite")
+      // Central does not have every native of these for macOS.
+      includeGroup("org.lwjgl")
     }
+  }
+  // The plugin lets this repository answer for many more groups. Excluding wins over its list.
+  named<MavenArtifactRepository>("Mojang Minecraft Libraries") {
+    content { excludeGroupByRegex("(?!(com\\.mojang|ca\\.weblite|org\\.lwjgl)$).*") }
   }
 }
 
@@ -31,14 +37,22 @@ neoForge {
   }
 }
 
+// NeoForge 21.1.269 patches the game with a tool that the plugin does not list. Without this, the tool is downloaded and
+// run with no checksum. Check it again when NeoForge changes: CI fails if a tool is downloaded that way.
+val patchTool = configurations.create("patchTool") { isTransitive = false }
+
 // NeoForge's tools ask for the Java of the game (21). Without recompilation they run on the build's JDK 25 too.
 tasks.withType<net.neoforged.nfrtgradle.CreateMinecraftArtifacts>().configureEach {
   val buildJava = javaToolchains.launcherFor(java.toolchain).map { it.executablePath.asFile.absolutePath }
   javaExecutable = buildJava
   toolsJavaExecutable = buildJava
+  addArtifactsToManifest(patchTool)
 }
 
-dependencies { implementation(project(":core")) }
+dependencies {
+  patchTool("net.neoforged.installertools:binarypatcher:2.1.2:fatjar")
+  implementation(project(":core"))
+}
 
 tasks.compileJava { options.release = 21 }
 

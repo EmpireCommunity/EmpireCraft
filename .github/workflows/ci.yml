@@ -26,3 +26,6 @@ jobs:
           distribution: temurin
           java-version: "25.0.5+100000002.0.LTS"
       - run: ./gradlew build --no-daemon --console=plain
+      # A Maven artifact in this cache was downloaded by NeoForge's tools, outside Gradle's checksums.
+      - shell: bash
+        run: test ! -d "${GRADLE_USER_HOME:-$HOME/.gradle}/caches/neoformruntime/artifacts/net"
