@@ -43,6 +43,6 @@ The EmpireBot side is built by the EmpireBot team. Everything inside the `.jar` 
 - **A version in the roadmap** is finished when the published `.jar` starts on it in CI, every feature the platform allows
   passes its [acceptance tests](features.md), and what it does not allow is in the [table](platforms.md).
 - **A feature** is finished when its acceptance tests pass on one platform of each family that can have it.
-- **The first usable release** has stages A and B, one version of stage C, chat relay (84), staff commands (82) and the
-  link code (91). It does not need a ticked version: login and whitelist (93, 92) come next, together, and the box waits for
-  them.
+- **The first usable release**, `1.0.0-beta.1`, has stages A and B, one version of stage C, chat relay (84), staff commands
+  (82) and the link code (91). It does not need a ticked version: login and whitelist (93, 92) come next, together, and the
+  box waits for them.

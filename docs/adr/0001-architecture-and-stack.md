@@ -26,7 +26,8 @@
 6. **EmpireLink is JSON over WebSocket**, opened by the game side ([contract](../contracts/empirelink.md)).
 7. **Licence GPL-3.0-only.** Every library inside the files is compatible with it and relocated, so it cannot clash with
    the same library in another mod or plugin.
-8. **Published in GitHub Releases**, all the files of a version together. Any other site is a later decision of the owner.
+8. **Published in GitHub Releases and GitHub Packages**, all the files of a version together
+   ([how](../project-structure.md#versions-and-releases)). Any other site is a later decision of the owner.
 9. Bedrock Dedicated Server cannot load a `.jar`. Its add-on stays planned as a separate piece, after these. Until then
    Bedrock players come in through Geyser and Floodgate.
 
