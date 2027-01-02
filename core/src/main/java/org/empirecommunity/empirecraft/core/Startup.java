@@ -2,8 +2,8 @@ package org.empirecommunity.empirecraft.core;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Properties;
-import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -24,7 +24,7 @@ public final class Startup {
   /**
    * What an entry knows about its platform.
    *
-   * @param family the kind of platform, as in the adapter table: fabric, neoforge, bukkit or velocity
+   * @param family the kind of platform, as in the adapter table: fabric, neoforge, paper, folia, spigot or velocity
    * @param minecraft the Minecraft version, or null on a proxy, which serves many
    */
   public record Environment(String family, String name, String version, String minecraft) {}
@@ -45,28 +45,35 @@ public final class Startup {
       }
       Properties file = new Properties();
       file.load(in);
-      return start(environment.get(), file, loader, info, warn);
+      return start(environment.get(), file, loader, name -> exists(name, loader), info, warn);
     } catch (IOException | RuntimeException | LinkageError e) {
       warn.accept("EmpireCraft did not start, and the server goes on without it: " + e);
       return NOTHING;
     }
   }
 
-  static Runnable start(Environment environment, Properties file, ClassLoader loader, Consumer<String> info,
-      Consumer<String> warn) {
+  static Runnable start(Environment environment, Properties file, ClassLoader loader, Predicate<String> hasClass,
+      Consumer<String> info, Consumer<String> warn) {
     String minecraft = environment.minecraft();
-    String hybrid = minecraft == null ? null : hybrid(name -> exists(name, loader));
+    String hybrid = minecraft == null ? null : hybrid(hasClass);
     String where = environment.name() + " " + environment.version()
         + (hybrid == null ? "" : " (hybrid: " + hybrid + ")")
         + (minecraft == null ? "" : ", Minecraft " + minecraft)
         + ", Java " + Runtime.version().feature();
     String mod = "EmpireCraft " + file.getProperty("version");
 
+    // Before looking for an adapter: a copy without one must not say that the server goes on without EmpireCraft.
+    Object first = System.getProperty(STARTED);
+    if (first != null) {
+      info.accept(mod + " is already started here, on " + first + ": this copy does nothing.");
+      return NOTHING;
+    }
+
     // A proxy's adapter follows its own major version.
     String wanted = minecraft != null ? minecraft : environment.version().split("\\D", 2)[0];
     String adapter = file.getProperty("adapter." + environment.family() + "." + wanted);
     if (adapter == null) {
-      int other = minecraft == null ? 0 : javaOfFileFor(minecraft);
+      int other = minecraft == null ? javaOfProxyFile(environment.family(), wanted) : javaOfFileFor(minecraft);
       String hint = other == 0 || String.valueOf(other).equals(file.getProperty("java"))
           ? ""
           : " Use the java" + other + " file of EmpireCraft instead.";
@@ -74,20 +81,20 @@ public final class Startup {
       return NOTHING;
     }
 
-    String claim = where + " [" + UUID.randomUUID() + "]";
-    Object first = System.getProperties().putIfAbsent(STARTED, claim);
+    first = System.getProperties().putIfAbsent(STARTED, where);
     if (first != null) {
       info.accept(mod + " is already started here, on " + first + ": this copy does nothing.");
       return NOTHING;
     }
-    Runnable release = () -> System.getProperties().remove(STARTED, claim);
+    Runnable release = () -> System.getProperties().remove(STARTED, where);
     try {
       Adapter chosen = (Adapter) Class.forName(adapter, true, loader).getDeclaredConstructor().newInstance();
       info.accept(mod + " on " + where + ": adapter " + chosen.name());
       return release;
     } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
       release.run();
-      warn.accept(mod + " could not start on " + where + ", and the server goes on without it: " + e);
+      Throwable cause = e instanceof InvocationTargetException ? e.getCause() : e;
+      warn.accept(mod + " could not start on " + where + ", and the server goes on without it: " + cause);
       return NOTHING;
     }
   }
@@ -114,6 +121,26 @@ public final class Startup {
       return 0;
     }
     return minor == 20 && patch <= 4 ? 17 : 21;
+  }
+
+  /** The Java of the file made for this major version of a proxy (ADR-0001), or 0 if none is. */
+  private static int javaOfProxyFile(String family, String major) {
+    if (!family.equals("velocity")) {
+      return 0;
+    }
+    return major.equals("3") ? 21 : major.equals("4") ? 25 : 0;
+  }
+
+  /** The family of a Bukkit server: folia, paper (and its forks) or spigot, each with its own abilities. */
+  public static String bukkitFamily(ClassLoader loader) {
+    return bukkitFamily(name -> exists(name, loader));
+  }
+
+  static String bukkitFamily(Predicate<String> hasClass) {
+    if (hasClass.test("io.papermc.paper.threadedregions.RegionizedServer")) {
+      return "folia";
+    }
+    return hasClass.test("io.papermc.paper.configuration.Configuration") ? "paper" : "spigot";
   }
 
   /** The hybrid server, known by one of its classes and not by its name (docs/platforms.md), or null. */

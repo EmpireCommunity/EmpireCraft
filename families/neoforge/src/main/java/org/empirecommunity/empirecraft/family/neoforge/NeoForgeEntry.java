@@ -12,8 +12,14 @@ import org.slf4j.LoggerFactory;
 public final class NeoForgeEntry {
   public NeoForgeEntry() {
     Logger logger = LoggerFactory.getLogger(EmpireCraft.ID);
-    Startup.start(() -> new Startup.Environment("neoforge", "NeoForge", version("neoforge"), version("minecraft")),
-        NeoForgeEntry.class.getClassLoader(), logger::info, logger::warn);
+    try {
+      Startup.start(() -> new Startup.Environment("neoforge", "NeoForge", version("neoforge"), version("minecraft")),
+          NeoForgeEntry.class.getClassLoader(), logger::info, logger::warn);
+    } catch (LinkageError e) {
+      // The core is compiled for the Java of its file: on an older Java it cannot even be loaded, nor say so itself.
+      logger.warn("EmpireCraft did not start, and the server goes on without it. Use the file made for your "
+          + "Minecraft version: {}", e.toString());
+    }
   }
 
   private static String version(String mod) {

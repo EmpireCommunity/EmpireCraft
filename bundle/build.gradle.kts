@@ -1,4 +1,7 @@
 import java.io.DataInputStream
+import java.net.URLClassLoader
+import java.util.function.Consumer
+import java.util.function.Supplier
 import java.util.Properties
 import java.util.zip.ZipFile
 
@@ -11,7 +14,7 @@ val prefix = "org.empirecommunity.empirecraft.adapter"
 val fabric = Adapter("fabric-1.20.1", "$prefix.fabric.v1_20_1.FabricAdapter", listOf("fabric.1.20.1"))
 val neoforge = Adapter("neoforge-1.21.1", "$prefix.neoforge.v1_21_1.NeoForgeAdapter", listOf("neoforge.1.21.1"))
 val paper = Adapter("paper-26.1", "$prefix.paper.v26_1.PaperAdapter",
-  listOf("bukkit.26.1", "bukkit.26.1.1", "bukkit.26.1.2"))
+  listOf("paper.26.1", "paper.26.1.1", "paper.26.1.2"))
 val velocity = Adapter("velocity-4", "$prefix.velocity.v4.VelocityAdapter", listOf("velocity.4"))
 
 // An entry also goes in the files after its Java, where it says that the platform needs an adapter it does not have.
@@ -76,6 +79,28 @@ val bundleJars = bundles.map { bundle ->
   }
 }
 
+fun tryStart(jar: File, key: String, type: String): List<String> {
+  val asked = mutableListOf<String>()
+  val loader = object : URLClassLoader(arrayOf(jar.toURI().toURL()), ClassLoader.getPlatformClassLoader()) {
+    override fun findClass(name: String): Class<*> = super.findClass(name).also { asked += name }
+  }
+  loader.use {
+    val startup = it.loadClass("org.empirecommunity.empirecraft.core.Startup")
+    val environment = it.loadClass("org.empirecommunity.empirecraft.core.Startup\$Environment").constructors.single()
+    val (family, version) = key.removePrefix("adapter.").split('.', limit = 2)
+    val proxy = family == "velocity"
+    val said = mutableListOf<String>()
+    val platform = Supplier { environment.newInstance(family, family, version, if (proxy) null else version) }
+    val log = Consumer<String> { line -> said += line }
+    val release = startup.getMethod("start", Supplier::class.java, ClassLoader::class.java, Consumer::class.java,
+      Consumer::class.java).invoke(null, platform, it, log, log) as Runnable
+    release.run()
+    val chosen = asked.filter { name -> ".adapter." in name || ".family." in name }
+    return if (chosen == listOf(type) && said.singleOrNull()?.contains(": adapter ") == true) emptyList()
+    else listOf("${jar.name}: $key loaded $chosen and said $said")
+  }
+}
+
 val checkBundles = tasks.register("checkBundles") {
   val jars = bundles.zip(bundleJars) { bundle, jar ->
     Triple(bundle.java, bundle.families.map { descriptorOf.getValue(it) }, jar.flatMap { it.archiveFile })
@@ -126,6 +151,10 @@ val checkBundles = tasks.register("checkBundles") {
             }
             // A class of ours that another one names must be in the same file.
             val bytes = zip.getInputStream(entry).use { it.readBytes() }.toString(Charsets.ISO_8859_1)
+            // A family serves every version of its row, so it may name no class of the game.
+            if (entry.name.startsWith("$ownPrefix/family/") && listOf("net/minecraft/", "com/mojang/").any { it in bytes }) {
+              problems += "$name: ${entry.name} names a class of the game"
+            }
             Regex("$ownPrefix/(?:[a-z0-9_]+/)+[A-Z]\\w*(?:\\$\\w+)*").findAll(bytes).map { "${it.value}.class" }
               .filter { zip.getEntry(it) == null }.forEach { problems += "$name: ${entry.name} needs missing $it" }
           }
@@ -149,6 +178,8 @@ val checkBundles = tasks.register("checkBundles") {
           if (table.toMap() != wanted) problems += "$name: $tableName is not $wanted"
           wanted.filterKeys { it.startsWith("adapter.") }.values.map { it.replace('.', '/') + ".class" }.distinct()
             .filter { zip.getEntry(it) == null }.forEach { problems += "$name: $tableName names missing $it" }
+          // Start the file as a server would, once for each adapter, and see which of its classes are loaded.
+          adaptersOf.getValue(release).forEach { (key, type) -> problems += tryStart(file.get().asFile, key, type) }
         }
         allowed.keys.filter { prefix -> entries.none { it.name.startsWith(prefix) } }
           .forEach { problems += "$name: nothing from $it" }

@@ -10,7 +10,7 @@ public final class BukkitEntry extends JavaPlugin {
   @Override
   public void onEnable() {
     release = Startup.start(
-        () -> new Startup.Environment("bukkit", getServer().getName(), getServer().getVersion(),
+        () -> new Startup.Environment(Startup.bukkitFamily(getClassLoader()), getServer().getName(), getServer().getVersion(),
             Startup.minecraftOf(getServer().getBukkitVersion())),
         getClassLoader(), getLogger()::info, getLogger()::warning);
   }

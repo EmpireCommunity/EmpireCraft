@@ -13,7 +13,13 @@ public final class FabricEntry implements ModInitializer {
   public void onInitialize() {
     Logger logger = LoggerFactory.getLogger(EmpireCraft.ID);
     ClassLoader loader = FabricEntry.class.getClassLoader();
-    Startup.start(() -> environment(loader), loader, logger::info, logger::warn);
+    try {
+      Startup.start(() -> environment(loader), loader, logger::info, logger::warn);
+    } catch (LinkageError e) {
+      // The core is compiled for the Java of its file: on an older Java it cannot even be loaded, nor say so itself.
+      logger.warn("EmpireCraft did not start, and the server goes on without it. Use the file made for your "
+          + "Minecraft version: {}", e.toString());
+    }
   }
 
   private static Startup.Environment environment(ClassLoader loader) {

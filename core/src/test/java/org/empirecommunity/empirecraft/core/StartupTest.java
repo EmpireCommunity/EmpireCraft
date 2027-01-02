@@ -64,7 +64,7 @@ class StartupTest {
   }
 
   private Runnable start(Environment environment, Properties file) {
-    return Startup.start(environment, file, loader, info::add, warnings::add);
+    return Startup.start(environment, file, loader, name -> false, info::add, warnings::add);
   }
 
   @Test
@@ -109,16 +109,49 @@ class StartupTest {
 
   @Test
   void theSecondCopyOnlyLogsOneLine() {
-    Properties file = file("fabric.1.20.1", Chosen.class.getName(), "bukkit.1.20.1", Chosen.class.getName());
+    Properties file = file("fabric.1.20.1", Chosen.class.getName(), "paper.1.20.1", Chosen.class.getName());
     start(FABRIC, file);
     info.clear();
 
-    start(new Environment("bukkit", "Arclight", "1.0", "1.20.1"), file).run();
+    start(new Environment("paper", "Arclight", "1.0", "1.20.1"), file).run();
 
     assertEquals(1, info.size());
     assertTrue(info.get(0).contains("already started here, on Fabric 0.20.1"), info.get(0));
     // Releasing the copy that did nothing must not free the first one.
     assertTrue(System.getProperty(Startup.STARTED) != null);
+  }
+
+  @Test
+  void aSecondCopyWithoutAnAdapterDoesNotSayTheServerGoesWithoutEmpireCraft() {
+    start(FABRIC, file("fabric.1.20.1", Chosen.class.getName()));
+
+    start(new Environment("paper", "Youer", "1.0", "1.20.1"), file("fabric.1.20.1", Chosen.class.getName()));
+
+    assertTrue(warnings.isEmpty(), warnings.toString());
+    assertTrue(info.get(1).contains("already started here"), info.get(1));
+  }
+
+  @Test
+  void saysItIsOnAHybrid() {
+    Startup.start(FABRIC, file("fabric.1.20.1", Chosen.class.getName()), loader, "com.mohistmc.MohistMC"::equals,
+        info::add, warnings::add);
+
+    assertTrue(info.get(0).contains("Fabric 0.20.1 (hybrid: Mohist), Minecraft"), info.get(0));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"3.5.0, ' Use the java21 file of EmpireCraft instead.'", "5.0.0, ''"})
+  void namesTheFileOfAProxy(String version, String hint) {
+    start(new Environment("velocity", "Velocity", version, null), file());
+
+    assertTrue(warnings.get(0).endsWith("without it." + hint), warnings.get(0));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"io.papermc.paper.threadedregions.RegionizedServer, folia", "io.papermc.paper.configuration.Configuration, paper",
+      "org.bukkit.Bukkit, spigot"})
+  void tellsTheBukkitServersApart(String present, String family) {
+    assertEquals(family, Startup.bukkitFamily(present::equals));
   }
 
   @Test
@@ -145,6 +178,7 @@ class StartupTest {
     }, loader, info::add, warnings::add);
 
     assertEquals(1, warnings.size());
+    assertTrue(warnings.get(0).contains("another version of the loader"), warnings.get(0));
   }
 
   @ParameterizedTest
