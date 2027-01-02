@@ -1,0 +1,6 @@
+{
+  "id": "${modId}",
+  "name": "${modName}",
+  "version": "${version}",
+  "main": "org.empirecommunity.empirecraft.family.velocity.VelocityEntry"
+}

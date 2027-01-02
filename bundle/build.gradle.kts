@@ -1,23 +1,44 @@
 import java.io.DataInputStream
+import java.net.URLClassLoader
+import java.util.function.Consumer
+import java.util.function.Supplier
+import java.util.Properties
 import java.util.zip.ZipFile
 
-// One published file per Java version: the core compiled for it, and the adapters and descriptors of its row (ADR-0001).
-class Bundle(val java: Int, val adapters: List<String>, val descriptors: List<String>)
+// One published file per Java version: the core compiled for it, the entry and descriptor of each loader, and the
+// adapters of its row (ADR-0001). The keys of an adapter are the platform and versions it is chosen for.
+class Adapter(val module: String, val type: String, val keys: List<String>)
+class Bundle(val java: Int, val families: List<String>, val adapters: List<Adapter>)
 
+val prefix = "org.empirecommunity.empirecraft.adapter"
+val fabric = Adapter("fabric-1.20.1", "$prefix.fabric.v1_20_1.FabricAdapter", listOf("fabric.1.20.1"))
+val neoforge = Adapter("neoforge-1.21.1", "$prefix.neoforge.v1_21_1.NeoForgeAdapter", listOf("neoforge.1.21.1"))
+val paper = Adapter("paper-26.1", "$prefix.paper.v26_1.PaperAdapter",
+  listOf("paper.26.1", "paper.26.1.1", "paper.26.1.2"))
+val velocity = Adapter("velocity-4", "$prefix.velocity.v4.VelocityAdapter", listOf("velocity.4"))
+
+// An entry also goes in the files after its Java, where it says that the platform needs an adapter it does not have.
 val bundles = listOf(
-  Bundle(17, listOf("fabric-1.20.1"), listOf("fabric.mod.json")),
-  Bundle(21, listOf("neoforge-1.21.1"), listOf("META-INF/neoforge.mods.toml")),
-  Bundle(25, listOf("paper-26.1", "velocity-4"), listOf("plugin.yml", "velocity-plugin.json")),
+  Bundle(17, listOf("fabric"), listOf(fabric)),
+  Bundle(21, listOf("fabric", "neoforge"), listOf(neoforge)),
+  Bundle(25, listOf("fabric", "neoforge", "bukkit", "velocity"), listOf(paper, velocity)),
 )
+val descriptorOf = mapOf(
+  "fabric" to "fabric.mod.json",
+  "neoforge" to "META-INF/neoforge.mods.toml",
+  "bukkit" to "plugin.yml",
+  "velocity" to "velocity-plugin.json",
+)
+val table = "META-INF/empirecraft.properties"
 
 // The packages that each file must hold, and no other, with their licence. A library enters here only after it is
 // relocated, with its own prefix (such as libs/<name>/, never under core/): never a prefix that covers another.
 val own = "org/empirecommunity/empirecraft"
-val packages = mapOf(
-  17 to listOf("adapter/fabric/v1_20_1"),
-  21 to listOf("adapter/neoforge/v1_21_1"),
-  25 to listOf("adapter/paper/v26_1", "adapter/velocity/v4"),
-).mapValues { (_, adapters) -> (adapters + "core").associate { "$own/$it/" to "GPL-3.0-only" } }
+val packages = bundles.associate { bundle ->
+  bundle.java to (listOf("core") + bundle.families.map { "family/$it" }
+    + bundle.adapters.map { it.type.removePrefix("$prefix.").substringBeforeLast('.').replace('.', '/').let { p -> "adapter/$p" } })
+    .associate { "$own/$it/" to "GPL-3.0-only" }
+}
 
 val bundleJars = bundles.map { bundle ->
   fun input(name: String, module: String, variant: String): Configuration {
@@ -29,7 +50,15 @@ val bundleJars = bundles.map { bundle ->
     return files
   }
   val core = input("core", ":core", "classes${bundle.java}")
-  val adapters = bundle.adapters.map { input(it, ":adapters:$it", "runtimeElements") }
+  val modules = bundle.families.map { input(it, ":families:$it", "runtimeElements") } +
+    bundle.adapters.map { input(it.module, ":adapters:${it.module}", "runtimeElements") }
+
+  val properties = tasks.register<WriteProperties>("table${bundle.java}") {
+    destinationFile = layout.buildDirectory.file("table/${bundle.java}.properties")
+    property("java", bundle.java.toString())
+    property("version", providers.gradleProperty("version").get())
+    bundle.adapters.forEach { adapter -> adapter.keys.forEach { property("adapter.$it", adapter.type) } }
+  }
 
   tasks.register<Jar>("jar${bundle.java}") {
     archiveBaseName = providers.gradleProperty("modId")
@@ -37,8 +66,12 @@ val bundleJars = bundles.map { bundle ->
     // Two inputs with the same path would silently lose one.
     duplicatesStrategy = DuplicatesStrategy.FAIL
     from(core)
-    adapters.forEach { adapter ->
-      from(adapter.elements.map { files -> files.map { zipTree(it) } }) { exclude("META-INF/MANIFEST.MF") }
+    modules.forEach { module ->
+      from(module.elements.map { files -> files.map { zipTree(it) } }) { exclude("META-INF/MANIFEST.MF") }
+    }
+    from(properties) {
+      into("META-INF")
+      rename { "empirecraft.properties" }
     }
     from(rootProject.file("LICENSE")) { into("META-INF") }
     // Paper 1.20.5 to 1.21.11 would otherwise rewrite the plugin (docs/platforms.md).
@@ -46,8 +79,36 @@ val bundleJars = bundles.map { bundle ->
   }
 }
 
+fun tryStart(jar: File, key: String, type: String): List<String> {
+  val asked = mutableListOf<String>()
+  val loader = object : URLClassLoader(arrayOf(jar.toURI().toURL()), ClassLoader.getPlatformClassLoader()) {
+    override fun findClass(name: String): Class<*> = super.findClass(name).also { asked += name }
+  }
+  loader.use {
+    val startup = it.loadClass("org.empirecommunity.empirecraft.core.Startup")
+    val environment = it.loadClass("org.empirecommunity.empirecraft.core.Startup\$Environment").constructors.single()
+    val (family, version) = key.removePrefix("adapter.").split('.', limit = 2)
+    val proxy = family == "velocity"
+    val said = mutableListOf<String>()
+    val platform = Supplier { environment.newInstance(family, family, version, if (proxy) null else version) }
+    val log = Consumer<String> { line -> said += line }
+    val release = startup.getMethod("start", Supplier::class.java, ClassLoader::class.java, Consumer::class.java,
+      Consumer::class.java).invoke(null, platform, it, log, log) as Runnable
+    release.run()
+    val chosen = asked.filter { name -> ".adapter." in name || ".family." in name }
+    return if (chosen == listOf(type) && said.singleOrNull()?.contains(": adapter ") == true) emptyList()
+    else listOf("${jar.name}: $key loaded $chosen and said $said")
+  }
+}
+
 val checkBundles = tasks.register("checkBundles") {
-  val jars = bundles.zip(bundleJars) { bundle, jar -> Triple(bundle.java, bundle.descriptors, jar.flatMap { it.archiveFile }) }
+  val jars = bundles.zip(bundleJars) { bundle, jar ->
+    Triple(bundle.java, bundle.families.map { descriptorOf.getValue(it) }, jar.flatMap { it.archiveFile })
+  }
+  val adaptersOf = bundles.associate { bundle ->
+    bundle.java to bundle.adapters.flatMap { adapter -> adapter.keys.map { "adapter.$it" to adapter.type } }.toMap()
+  }
+  val tableName = table
   val allowedByRelease = packages
   val ownPrefix = own
   val (id, title, licence, release_) = listOf("modId", "modName", "modLicense", "version")
@@ -74,7 +135,7 @@ val checkBundles = tasks.register("checkBundles") {
       val name = file.get().asFile.name
       ZipFile(file.get().asFile).use { zip ->
         val entries = zip.entries().asSequence().filterNot { it.isDirectory }.toList()
-        val expected = descriptors + "META-INF/MANIFEST.MF" + "META-INF/LICENSE"
+        val expected = descriptors + "META-INF/MANIFEST.MF" + "META-INF/LICENSE" + tableName
         expected.filter { zip.getEntry(it) == null }.forEach { problems += "$name: missing $it" }
         entries.filterNot { it.name in expected }.forEach { entry ->
           val known = allowed.keys.any { entry.name.startsWith(it) }
@@ -90,6 +151,10 @@ val checkBundles = tasks.register("checkBundles") {
             }
             // A class of ours that another one names must be in the same file.
             val bytes = zip.getInputStream(entry).use { it.readBytes() }.toString(Charsets.ISO_8859_1)
+            // A family serves every version of its row, so it may name no class of the game.
+            if (entry.name.startsWith("$ownPrefix/family/") && listOf("net/minecraft/", "com/mojang/").any { it in bytes }) {
+              problems += "$name: ${entry.name} names a class of the game"
+            }
             Regex("$ownPrefix/(?:[a-z0-9_]+/)+[A-Z]\\w*(?:\\$\\w+)*").findAll(bytes).map { "${it.value}.class" }
               .filter { zip.getEntry(it) == null }.forEach { problems += "$name: ${entry.name} needs missing $it" }
           }
@@ -106,6 +171,15 @@ val checkBundles = tasks.register("checkBundles") {
           }
           named.filter { zip.getEntry(it) == null }
             .forEach { problems += "$name: ${descriptor.name} points to missing $it" }
+        }
+        zip.getEntry(tableName)?.let { entry ->
+          val table = Properties().apply { zip.getInputStream(entry).use { load(it) } }
+          val wanted = adaptersOf.getValue(release) + mapOf("java" to release.toString(), "version" to release_)
+          if (table.toMap() != wanted) problems += "$name: $tableName is not $wanted"
+          wanted.filterKeys { it.startsWith("adapter.") }.values.map { it.replace('.', '/') + ".class" }.distinct()
+            .filter { zip.getEntry(it) == null }.forEach { problems += "$name: $tableName names missing $it" }
+          // Start the file as a server would, once for each adapter, and see which of its classes are loaded.
+          adaptersOf.getValue(release).forEach { (key, type) -> problems += tryStart(file.get().asFile, key, type) }
         }
         allowed.keys.filter { prefix -> entries.none { it.name.startsWith(prefix) } }
           .forEach { problems += "$name: nothing from $it" }

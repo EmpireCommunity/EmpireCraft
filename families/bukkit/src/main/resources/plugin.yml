@@ -1,0 +1,4 @@
+name: ${modName}
+version: '${version}'
+main: org.empirecommunity.empirecraft.family.bukkit.BukkitEntry
+api-version: '26.1'
