@@ -11,7 +11,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - The developer chooses which version comes first; the order is shared code, family code, then one version at a time.
 - The client mod is optional, always: the server side works alone and never refuses a client without it (GR-34, GR-41).
   Staff without it enter by a code at every entry (GR-36).
-- Releases go to GitHub Releases. Publishing anywhere else is a later decision of the owner.
+- Versions follow SemVer from `1.0.0-beta.1`. Releases go to GitHub Releases and GitHub Packages. Publishing anywhere else is a
+  later decision of the owner.
 - `AGENTS.md` is the one source of rules; the plan became the roadmap and the features with acceptance tests.
 - The Bedrock Dedicated Server add-on is a separate piece for later, since it cannot be part of a `.jar`.
 - Only community servers are served: servers that members create for themselves get no credential and there is no
@@ -20,6 +21,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
+- Release workflow: a `v*` tag that matches the version, the changelog and `main` publishes the files, their SHA-256 sums, an
+  attestation and a Maven package.
 - One `.jar` per Java version (17, 21, 25), checked for unexpected files and for classes newer than its Java.
 - Project that builds: a core without any platform class, adapters for Fabric 1.20.1, NeoForge 1.21.1, Paper 26.1 and Velocity 4, and CI.
 - Roadmap with every supported platform and version (`ROADMAP.md`).

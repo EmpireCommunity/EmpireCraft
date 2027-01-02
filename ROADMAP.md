@@ -21,6 +21,14 @@ está em [docs/features.md](docs/features.md); o que cada plataforma consegue fa
 
 ---
 
+## Versões
+
+As versões vão de `v1.0.0-beta.1` até o lançamento, a `v1.0.0`. A `beta.1` é o primeiro arquivo útil em um servidor de verdade:
+**Fabric 1.20.1, lado do servidor**. Só provar que o arquivo inicia (A4) ainda não é um lançamento. Cada versão sai no GitHub com
+os arquivos, o pacote e a lista do que mudou ([como](docs/project-structure.md#versions-and-releases)).
+
+---
+
 ## Etapas
 
 ### A. Compartilhado por todos

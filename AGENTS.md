@@ -33,7 +33,8 @@ The one source of rules for people and agents working here. Other files explain;
 - Let a client into the world before login where login is on ([GR-20](docs/rules.md)).
 - Wait for the network on the game's main thread ([GR-82](docs/rules.md)).
 - Put code in the `.jar` whose licence conflicts with GPL-3.0.
-- Publish, tag, or change repository settings. Each of those needs the owner.
+- Publish, tag, or change repository settings. Each of those needs the owner. The version and the dated changelog sections
+  change only in a [release pull request](docs/project-structure.md#versions-and-releases) by the maintainers.
 
 If a secret was exposed, stop and tell the owner first: it has to be changed.
 

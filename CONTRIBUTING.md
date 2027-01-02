@@ -24,7 +24,9 @@ or contract, get that change merged in a separate PR before the code.
 3. Pin dependencies to exact releases. No snapshots. Check maintenance and
    compatibility with GPL-3.0-only. Record each new dependency's licence in
    the PR. Pin GitHub Actions to full commit SHAs.
-4. Add a line under Unreleased in CHANGELOG.md in the same PR. Tick a box
+4. Add a line under Unreleased in CHANGELOG.md in the same PR. Leave the
+   version and the dated sections alone: maintainers change them in a
+   [release PR](docs/project-structure.md#versions-and-releases). Tick a box
    in ROADMAP.md only in the PR that completes that item.
 5. Scan staged changes with `gitleaks git --pre-commit --staged --redact`
    before each commit. Follow [AGENTS.md](AGENTS.md) for owner approvals.
@@ -39,9 +41,8 @@ Link the issue, cite the applicable GR ids and explain what changed and why.
 List the checks you ran, the platforms and versions you started and any gaps.
 Include tests for changed behaviour and a regression test for each bug fix.
 
-CI is not set up yet. Run applicable checks locally and report the results.
-Once CI is available, required checks must pass. Outside contributors may
-need approval for workflow runs.
+Run applicable checks locally and report the results. The required CI checks
+must pass. Outside contributors may need approval for workflow runs.
 
 Maintainers must complete the review and blocking findings must be resolved.
 High-risk changes also need architecture, test and security reviews of the

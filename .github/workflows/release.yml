@@ -1,0 +1,129 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+# One release at a time, never cancelled midway.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the script asks whether the commit is in origin/main
+      - name: The tag, the version, the changelog and main agree
+        env:
+          TAG: ${{ github.ref_name }}
+        run: .github/scripts/check-release.sh "$TAG" > "$RUNNER_TEMP/notes.md"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notes
+          path: ${{ runner.temp }}/notes.md
+          if-no-files-found: error
+          retention-days: 7
+
+  checks:
+    needs: tag
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  package:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      sums: ${{ steps.compare.outputs.sums }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25.0.5+100000002.0.LTS"
+      - run: ./gradlew :bundle:assemble --no-daemon --no-build-cache --console=plain
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: jars
+          path: ${{ runner.temp }}/checked
+      - name: These are the files that were checked
+        id: compare
+        run: |
+          (cd "$RUNNER_TEMP/checked" && sha256sum -- *.jar) > "$RUNNER_TEMP/checked.sums"
+          (cd bundle/build/libs && sha256sum -- *.jar) | diff "$RUNNER_TEMP/checked.sums" -
+          { echo 'sums<<END'; cat "$RUNNER_TEMP/checked.sums"; echo END; } >> "$GITHUB_OUTPUT"
+      # -x: nothing is built again, so what goes up is what was compared.
+      - name: Publish the package
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          ./gradlew :bundle:publishMavenPublicationToGitHubPackagesRepository
+          -x :bundle:jar17 -x :bundle:jar21 -x :bundle:jar25
+          --no-daemon --no-build-cache --console=plain
+
+  # No checkout, Gradle or code of the project here: this job can write to the repository.
+  release:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: jars
+          path: jars
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: notes
+          path: notes
+      # A changed, extra or missing file stops here. SHA256SUMS is what the package job compared.
+      - name: These are the files that the package job compared
+        env:
+          SUMS: ${{ needs.package.outputs.sums }}
+        run: |
+          printf '%s\n' "$SUMS" > "$RUNNER_TEMP/compared.sums"
+          (cd jars && sha256sum -- *) | diff "$RUNNER_TEMP/compared.sums" -
+          cp "$RUNNER_TEMP/compared.sums" jars/SHA256SUMS
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: jars/*.jar
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          prerelease=()
+          if [[ $TAG == *-* ]]; then prerelease=(--prerelease); fi
+          # The tag may have moved while the run waited for approval. "refs/tags/" keeps a branch of that name out.
+          sha=$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)
+          if [[ $sha != "$GITHUB_SHA" ]]; then
+            echo "release refused: tag $TAG now points at $sha, this run checked $GITHUB_SHA" >&2
+            exit 1
+          fi
+          gh release create "$TAG" jars/*.jar jars/SHA256SUMS \
+            --verify-tag --title "$TAG" --notes-file notes/notes.md "${prerelease[@]}"

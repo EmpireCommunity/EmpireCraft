@@ -125,3 +125,27 @@ val checkBundles = tasks.register("checkBundles") {
 tasks.jar { enabled = false }
 tasks.assemble { dependsOn(bundleJars) }
 tasks.check { dependsOn(checkBundles) }
+
+// The package in GitHub Packages. Publishing reads GITHUB_ACTOR and GITHUB_TOKEN; building needs neither.
+apply(plugin = "maven-publish")
+
+configure<PublishingExtension> {
+  publications.create<MavenPublication>("maven") {
+    artifactId = providers.gradleProperty("modId").get()
+    bundleJars.forEach { artifact(it) }
+    pom {
+      name = providers.gradleProperty("modName")
+      url = "https://github.com/EmpireCommunity/EmpireCraft"
+      licenses { license { name = providers.gradleProperty("modLicense") } }
+    }
+  }
+  repositories.maven {
+    name = "GitHubPackages"
+    // The owner in lower case: the registry takes no capitals there.
+    url = uri("https://maven.pkg.github.com/empirecommunity/EmpireCraft")
+    credentials {
+      username = providers.environmentVariable("GITHUB_ACTOR").orNull
+      password = providers.environmentVariable("GITHUB_TOKEN").orNull
+    }
+  }
+}

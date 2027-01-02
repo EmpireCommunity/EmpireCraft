@@ -32,6 +32,20 @@ Needed from the first build file, before anything is published:
 - Each dependency group comes from one declared repository. No `mavenLocal`.
 - Actions pinned by full commit SHA, with `contents: read`. Runs that start a game have no secrets.
 - The same commit gives the same files, byte by byte.
-- **Releases:** only from a tag, with the owner's OK each time. Building and publishing are separate jobs, the published
-  file carries an attestation, and the CHANGELOG is the text of the release.
 - File name: `empirecraft-<version>-java<17, 21, 25 or 8>.jar`.
+
+## Versions and releases
+
+- [SemVer 2](https://semver.org/): `1.0.0-beta.1`, `1.0.0-beta.2` and so on, then `1.0.0`. One version for all the files of a
+  release. It lives in `gradle.properties`, and the build writes it in the file names and in the descriptor of every platform.
+- `1.0.0-beta.1` is the first file useful on a real server: Fabric 1.20.1, server side. A file that only starts is not a release.
+- **Changelog:** each pull request adds its lines under Unreleased. A release pull request, made by the maintainers, moves them
+  to `## [<version>] - <date>` and sets the version.
+- **Tag:** the maintainers tag the merge commit of that pull request `v<version>`, with the owner's OK each time.
+  The release workflow refuses a tag that differs from `gradle.properties`, has no changelog section or is not on `main`.
+- **What it publishes:** a GitHub Release with the files, their SHA-256 sums and the changelog section as its text, marked as
+  pre-release for a beta; and the same files as a Maven package in GitHub Packages. Nowhere else for now. Servers use the
+  release page: GitHub asks for a login to download a package, even a public one.
+- Building and publishing are separate jobs, and the published files carry an attestation.
+- A published version is final. Its tag is never moved, deleted or reused: a mistake is fixed in the next version.
+- If the run stops halfway, only "Re-run failed jobs" within 7 days. If that does not solve it, release the next version.
