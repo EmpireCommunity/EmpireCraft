@@ -32,7 +32,14 @@ Needed from the first build file, before anything is published:
 - Each dependency group comes from one declared repository. No `mavenLocal`.
 - Actions pinned by full commit SHA, with `contents: read`. Runs that start a game have no secrets.
 - The same commit gives the same files, byte by byte.
+- One exception to "no `SNAPSHOT`", decided by the owner in issue #19: `io.papermc.paper:paper-api` of 1.x and
+  `com.velocitypowered:velocity-brigadier`, which are published no other way. Always one exact timestamped build, with its
+  SHA-256, from `repo.papermc.io` only, to compile and never inside a published file.
 - File name: `empirecraft-<version>-java<17, 21, 25 or 8>.jar`.
+
+- `testing/servers.py` starts each server of box A4 with the built files, from downloads pinned by SHA-256
+  (`testing/downloads.json`). Running it accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA) for the test servers.
+  BungeeCord and BuildTools publish only their latest build, so their pins need updating when a new one comes out.
 
 ## Versions and releases
 

@@ -41,7 +41,8 @@ configure(subprojects.filter { it.buildFile.exists() }) {
   val descriptor = listOf("modId", "modName", "modLicense", "version").associateWith { providers.gradleProperty(it).get() }
   tasks.withType<ProcessResources>().configureEach {
     inputs.properties(descriptor)
-    filesMatching(listOf("fabric.mod.json", "META-INF/neoforge.mods.toml", "plugin.yml", "velocity-plugin.json")) {
+    filesMatching(listOf("fabric.mod.json", "META-INF/mods.toml", "META-INF/neoforge.mods.toml", "plugin.yml", "bungee.yml",
+      "velocity-plugin.json")) {
       expand(descriptor)
     }
   }

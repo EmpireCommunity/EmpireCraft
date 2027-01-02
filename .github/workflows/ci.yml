@@ -71,3 +71,61 @@ jobs:
         run: |
           echo "$LINUX $WINDOWS $MACOS"
           test -n "$LINUX" && test "$LINUX" = "$WINDOWS" && test "$LINUX" = "$MACOS"
+
+  # Box A4: the built files in real servers. Running them accepts the Minecraft EULA for these test servers.
+  # These jobs run code of third parties, so they get no secret.
+  servers:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 21, 25]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          # The last one builds; each server runs on its own.
+          java-version: |
+            17.0.21+100000002
+            21.0.13+100000002.0.LTS
+            25.0.5+100000002.0.LTS
+      - run: ./gradlew :bundle:assemble --no-daemon --console=plain
+      - run: python3 testing/servers.py --java ${{ matrix.java }}
+
+  # The same file goes in the player's modpack. HeadlessMC allows an offline account only in CI.
+  client:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25.0.5+100000002.0.LTS"
+      - run: ./gradlew :bundle:assemble --no-daemon --console=plain
+      - run: mkdir -p run/mods && cp bundle/build/libs/*-java17.jar run/mods/
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17.0.21+100000002"
+      - uses: headlesshq/mc-runtime-test@1b891c928eeadfcff3009fbb169b11e15bfd29b5 # 5.1.0
+        with:
+          mc: 1.20.1
+          modloader: fabric
+          java: 17
+          mc-runtime-test: fabric
+          mc-runtime-test-version: 5.1.0
+          cache-mc: "false"
+      - name: The mod started in the client
+        run: grep -E 'EmpireCraft [^ ]+ on Fabric [^ ]+, Minecraft 1\.20\.1, Java 17. adapter fabric 1\.20\.1' run/logs/latest.log
+

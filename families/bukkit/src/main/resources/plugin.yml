@@ -1,4 +1,6 @@
 name: ${modName}
 version: '${version}'
 main: org.empirecommunity.empirecraft.family.bukkit.BukkitEntry
-api-version: '26.1'
+api-version: '1.20'
+# The start only writes a log line, which is safe on any thread.
+folia-supported: true

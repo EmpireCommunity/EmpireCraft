@@ -1,0 +1,86 @@
+{
+  "vanilla-1.20.1": {
+    "url": "https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar",
+    "sha256": "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0"
+  },
+  "vanilla-1.21.1": {
+    "url": "https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar",
+    "sha256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "vanilla-1.21.11": {
+    "url": "https://piston-data.mojang.com/v1/objects/64bb6d763bed0a9f1d632ec347938594144943ed/server.jar",
+    "sha256": "f83b8e093865806f931c7e34aae41b177d4c076335263dd124c75d6d65dd1726"
+  },
+  "vanilla-26.3": {
+    "url": "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar",
+    "sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64"
+  },
+  "vanilla-26.4.1": {
+    "url": "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar",
+    "sha256": "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96"
+  },
+  "paper-1.20.1": {
+    "url": "https://fill-data.papermc.io/v1/objects/234a9b32098100c6fc116664d64e36ccdb58b5b649af0f80bcccb08b0255eaea/paper-1.20.1-196.jar",
+    "sha256": "234a9b32098100c6fc116664d64e36ccdb58b5b649af0f80bcccb08b0255eaea"
+  },
+  "paper-1.21.11": {
+    "url": "https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar",
+    "sha256": "2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1"
+  },
+  "paper-26.4.1": {
+    "url": "https://fill-data.papermc.io/v1/objects/38225082f7085ce6c45e684baf1713f52663cbd1baa0c44a2c9497f1bb6e6944/paper-26.4.1-103.jar",
+    "sha256": "38225082f7085ce6c45e684baf1713f52663cbd1baa0c44a2c9497f1bb6e6944"
+  },
+  "folia-1.21.11": {
+    "url": "https://fill-data.papermc.io/v1/objects/f52c408490a0225611e67907a3ca19f7e6da2c6bc899e715d5f46844e7103c39/folia-1.21.11-14.jar",
+    "sha256": "f52c408490a0225611e67907a3ca19f7e6da2c6bc899e715d5f46844e7103c39"
+  },
+  "velocity-4.4.2": {
+    "url": "https://fill-data.papermc.io/v1/objects/14b79bd5d7fb75217d5933ba5582e41b4dcaf67a16e428c6969970430a214b7d/velocity-4.4.2-1.jar",
+    "sha256": "14b79bd5d7fb75217d5933ba5582e41b4dcaf67a16e428c6969970430a214b7d"
+  },
+  "forge-1.20.1": {
+    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-installer.jar",
+    "sha256": "bb9c8b89d6ec14ada5b9c7bd46c9465f6cda655e6dac5a9dd4ebf0d53d0c88c3"
+  },
+  "forge-26.3": {
+    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/26.3-66.1.14/forge-26.3-66.1.14-installer.jar",
+    "sha256": "2d2c466978e6d40497cc6237d6aeeb34e59f94bc42ebba51fc896878c6e94fc1"
+  },
+  "neoforge-1.21.1": {
+    "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar",
+    "sha256": "055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c"
+  },
+  "neoforge-26.3": {
+    "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.122/neoforge-26.3.0.122-installer.jar",
+    "sha256": "0c2cf42cc3ea2147c97c889671fc9f7dcd59d302327035e2806e4f794fe29770"
+  },
+  "quilt-installer": {
+    "url": "https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer/0.15.1/quilt-installer-0.15.1.jar",
+    "sha256": "0a229138caa1b87fd8f5622038410696f98bb85871a279640e7002404c4d0dc2"
+  },
+  "fabric-1.20.1": {
+    "url": "https://meta.fabricmc.net/v2/versions/loader/1.20.1/0.20.1/1.1.1/server/jar",
+    "sha256": "cdbd0f69ba54bdc4e58dca49e3dfe2cf1af6270095db56f4540cc8723cc652c0"
+  },
+  "fabric-1.21.1": {
+    "url": "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.20.1/1.1.1/server/jar",
+    "sha256": "8805ec9953ef34f03dde4643395357bbf46a8a274235bc66c2bdf70739d1429a"
+  },
+  "fabric-26.4.1": {
+    "url": "https://meta.fabricmc.net/v2/versions/loader/26.4.1/0.20.1/1.1.1/server/jar",
+    "sha256": "a167c046dd2355004a0eb2193305a6cb0f8d498c53a02818f96bc8076370b87c"
+  },
+  "bungeecord": {
+    "url": "https://hub.spigotmc.org/jenkins/job/BungeeCord/lastSuccessfulBuild/artifact/bootstrap/target/BungeeCord.jar",
+    "sha256": "889d116fcd28044eaf5aa19d314b24c325e7715782f526f43f93780ef613bdb0"
+  },
+  "buildtools": {
+    "url": "https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar",
+    "sha256": "6b3bf3238be93f5fbb34312cf3451e749247689aa1936d705c4531b5533e5a5f"
+  },
+  "arclight-1.20.1": {
+    "url": "https://github.com/IzzelAliz/Arclight/releases/download/Trials/1.0.6/arclight-forge-1.20.1-1.0.6.jar",
+    "sha256": "40132f12fee21b4487cc995bb00b91b358df4b8162a48e98127a0368cf7e8c91"
+  }
+}
