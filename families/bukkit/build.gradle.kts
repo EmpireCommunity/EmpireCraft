@@ -20,7 +20,7 @@ dependencyLocking { ignoredDependencies.add("io.papermc.paper:paper-api") }
 
 dependencies {
   "compileOnly"("io.papermc.paper:paper-api:1.20.1-R0.1-20230921.165944-178") {
-    // Published only as a SNAPSHOT, which this project does not use. Nothing here registers commands yet.
+    // Published only as a SNAPSHOT (issue #19). Nothing here registers commands yet, so it is left out.
     exclude(group = "com.velocitypowered", module = "velocity-brigadier")
   }
   "implementation"(project(":core"))

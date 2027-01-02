@@ -94,6 +94,8 @@ version. There is one published file per line of this table, and the Java 8 one 
 - **`api-version` in `plugin.yml`** is the oldest version of the file, and the later ones accept it. 1.16.5 refuses one newer than itself. `paper-plugin.yml` has its own.
 - **Folia** only loads a plugin with `folia-supported: true`.
 - **Velocity** only looks for `velocity-plugin.json`, in the root of the file. **BungeeCord** prefers `bungee.yml` to `plugin.yml`.
+- **Arclight 1.20.1 with a copy in `mods` and another in `plugins`:** the plugin loader finds the classes of the mod and
+  refuses the plugin copy with an error. The mod copy runs ([issue #9](https://github.com/EmpireCommunity/EmpireCraft/issues/9)).
 - **Knowing a hybrid:** Mohist calls itself Cauldron on 1.7.10, so look for a class of each one and not for the name.
 - **Inner `.jar` files:** Forge from 1.18.2, NeoForge, Fabric and Quilt load them, each in its own way. Forge 1.16.5 and older, plugin
   servers and proxies do not, so there the file has to open them by itself.

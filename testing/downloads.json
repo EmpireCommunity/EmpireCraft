@@ -1,24 +1,4 @@
 {
-  "vanilla-1.20.1": {
-    "url": "https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar",
-    "sha256": "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0"
-  },
-  "vanilla-1.21.1": {
-    "url": "https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar",
-    "sha256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
-  },
-  "vanilla-1.21.11": {
-    "url": "https://piston-data.mojang.com/v1/objects/64bb6d763bed0a9f1d632ec347938594144943ed/server.jar",
-    "sha256": "f83b8e093865806f931c7e34aae41b177d4c076335263dd124c75d6d65dd1726"
-  },
-  "vanilla-26.3": {
-    "url": "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar",
-    "sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64"
-  },
-  "vanilla-26.4.1": {
-    "url": "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar",
-    "sha256": "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96"
-  },
   "paper-1.20.1": {
     "url": "https://fill-data.papermc.io/v1/objects/234a9b32098100c6fc116664d64e36ccdb58b5b649af0f80bcccb08b0255eaea/paper-1.20.1-196.jar",
     "sha256": "234a9b32098100c6fc116664d64e36ccdb58b5b649af0f80bcccb08b0255eaea"
@@ -82,5 +62,13 @@
   "arclight-1.20.1": {
     "url": "https://github.com/IzzelAliz/Arclight/releases/download/Trials/1.0.6/arclight-forge-1.20.1-1.0.6.jar",
     "sha256": "40132f12fee21b4487cc995bb00b91b358df4b8162a48e98127a0368cf7e8c91"
+  },
+  "headlessmc": {
+    "url": "https://github.com/headlesshq/headlessmc/releases/download/3.0.0-RC9/headlessmc.jar",
+    "sha256": "a343a7c51e48c566a5cd408bd0012ddf091ea105ecc31daff00af600d3a7218a"
+  },
+  "mc-runtime-test-1.20.1": {
+    "url": "https://github.com/headlesshq/mc-runtime-test-mod/releases/download/1.20.1-5.1.0/mc-runtime-test-1.20.1-fabric-5.1.0.jar",
+    "sha256": "392c15b6d19c1c0c76121faedad7affd4914cc650a2e7a27d259d07f8e5e34c4"
   }
 }

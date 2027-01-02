@@ -39,7 +39,9 @@ Needed from the first build file, before anything is published:
 
 - `testing/servers.py` starts each server of box A4 with the built files, from downloads pinned by SHA-256
   (`testing/downloads.json`). Running it accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA) for the test servers.
-  BungeeCord and BuildTools publish only their latest build, so their pins need updating when a new one comes out.
+  BungeeCord and BuildTools publish only their latest build, so their pins need updating when a new one comes out; their
+  CI jobs are apart and must not be required. BuildTools itself is pinned, not the sources that it fetches.
+  A release tag does not start servers again.
 
 ## Versions and releases
 
