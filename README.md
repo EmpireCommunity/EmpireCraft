@@ -34,7 +34,15 @@ cd EmpireCraft
 ```
 
 On Windows use `gradlew.bat build`. The build compiles every module and runs the tests. It leaves one file per Java
-in `bundle/build/libs/`. They are not ready to install: they only log that they started, and no server was tested yet.
+in `bundle/build/libs/`. They are not ready to install: they only log that they started.
+
+To start real servers with them (needs Python 3.10 and `JAVA17_HOME`, `JAVA21_HOME` and `JAVA25_HOME`, and accepts the
+[Minecraft EULA](https://aka.ms/MinecraftEULA) for those test servers):
+
+```sh
+python3 testing/servers.py --list
+python3 testing/servers.py fabric-1.20.1
+```
 
 Dependencies are locked and checksummed. After changing one, update both records and review the difference. Keep the
 old `gradle/verification-metadata.xml`: it holds checksums for the other operating systems too. When the Minecraft version

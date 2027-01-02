@@ -2,4 +2,4 @@
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
 # To regenerate this file, run: ./gradlew :bundle:dependencies --write-locks
-empty=bukkit25,core17,core21,core25,fabric-1.20.117,fabric17,fabric21,fabric25,neoforge-1.21.121,neoforge21,neoforge25,paper-26.125,velocity-425,velocity25
+empty=annotationProcessor,bukkit17,bukkit21,bukkit25,bungeecord-117,bungeecord-121,bungeecord-125,bungeecord-2617,bungeecord-2621,bungeecord-2625,bungeecord17,bungeecord21,bungeecord25,compileClasspath,core17,core21,core25,fabric-1.20.117,fabric-1.21.121,fabric-26.4.125,fabric17,fabric21,fabric25,folia-1.21.1121,forge-1.20.117,forge-26.325,forge17,forge21,forge25,neoforge-1.21.121,neoforge-26.325,neoforge21,neoforge25,paper-1.20.117,paper-1.21.1121,paper-26.125,paper-26.4.125,runtimeClasspath,spigot-1.20.117,spigot-1.21.1121,testAnnotationProcessor,testCompileClasspath,testRuntimeClasspath,velocity-425,velocity25

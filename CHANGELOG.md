@@ -21,6 +21,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
+- The files start in Forge, NeoForge, Fabric, Quilt, Paper, Spigot, Folia, Arclight, Velocity and BungeeCord servers, from
+  1.20.1 to 26.4.1. Known problem: Arclight with the file in `mods` and in `plugins` refuses the plugin copy with an error.
 - Each file finds its platform and versions, loads only the adapter made for them, starts once and says when a version is
   not supported.
 - Release workflow: a `v*` tag that matches the version, the changelog and `main` publishes the files, their SHA-256 sums, an

@@ -11,22 +11,33 @@ class Adapter(val module: String, val type: String, val keys: List<String>)
 class Bundle(val java: Int, val families: List<String>, val adapters: List<Adapter>)
 
 val prefix = "org.empirecommunity.empirecraft.adapter"
-val fabric = Adapter("fabric-1.20.1", "$prefix.fabric.v1_20_1.FabricAdapter", listOf("fabric.1.20.1"))
-val neoforge = Adapter("neoforge-1.21.1", "$prefix.neoforge.v1_21_1.NeoForgeAdapter", listOf("neoforge.1.21.1"))
-val paper = Adapter("paper-26.1", "$prefix.paper.v26_1.PaperAdapter",
-  listOf("paper.26.1", "paper.26.1.1", "paper.26.1.2"))
-val velocity = Adapter("velocity-4", "$prefix.velocity.v4.VelocityAdapter", listOf("velocity.4"))
+
+// The adapter of one platform and version. Its class is named after the platform.
+fun adapter(platform: String, version: String, vararg also: String): Adapter {
+  val name = mapOf("neoforge" to "NeoForge", "bungeecord" to "BungeeCord")[platform]
+    ?: platform.replaceFirstChar { it.uppercase() }
+  return Adapter("$platform-$version", "$prefix.$platform.v${version.replace('.', '_')}.${name}Adapter",
+    (listOf(version) + also).map { "$platform.$it" })
+}
+val bungeecord = adapter("bungeecord", "26")
 
 // An entry also goes in the files after its Java, where it says that the platform needs an adapter it does not have.
 val bundles = listOf(
-  Bundle(17, listOf("fabric"), listOf(fabric)),
-  Bundle(21, listOf("fabric", "neoforge"), listOf(neoforge)),
-  Bundle(25, listOf("fabric", "neoforge", "bukkit", "velocity"), listOf(paper, velocity)),
+  Bundle(17, listOf("fabric", "forge", "bukkit", "bungeecord"), listOf(adapter("fabric", "1.20.1"),
+    adapter("forge", "1.20.1"), adapter("paper", "1.20.1"), adapter("spigot", "1.20.1"), bungeecord)),
+  Bundle(21, listOf("fabric", "forge", "neoforge", "bukkit", "bungeecord"), listOf(adapter("fabric", "1.21.1"),
+    adapter("neoforge", "1.21.1"), adapter("paper", "1.21.11"), adapter("spigot", "1.21.11"),
+    adapter("folia", "1.21.11"), bungeecord)),
+  Bundle(25, listOf("fabric", "forge", "neoforge", "bukkit", "bungeecord", "velocity"), listOf(
+    adapter("fabric", "26.4.1"), adapter("forge", "26.3"), adapter("neoforge", "26.3"),
+    adapter("paper", "26.1", "26.1.1", "26.1.2"), adapter("paper", "26.4.1"), adapter("velocity", "4"), bungeecord)),
 )
 val descriptorOf = mapOf(
   "fabric" to "fabric.mod.json",
+  "forge" to "META-INF/mods.toml",
   "neoforge" to "META-INF/neoforge.mods.toml",
   "bukkit" to "plugin.yml",
+  "bungeecord" to "bungee.yml",
   "velocity" to "velocity-plugin.json",
 )
 val table = "META-INF/empirecraft.properties"
@@ -88,7 +99,7 @@ fun tryStart(jar: File, key: String, type: String): List<String> {
     val startup = it.loadClass("org.empirecommunity.empirecraft.core.Startup")
     val environment = it.loadClass("org.empirecommunity.empirecraft.core.Startup\$Environment").constructors.single()
     val (family, version) = key.removePrefix("adapter.").split('.', limit = 2)
-    val proxy = family == "velocity"
+    val proxy = family == "velocity" || family == "bungeecord"
     val said = mutableListOf<String>()
     val platform = Supplier { environment.newInstance(family, family, version, if (proxy) null else version) }
     val log = Consumer<String> { line -> said += line }
@@ -119,7 +130,10 @@ val checkBundles = tasks.register("checkBundles") {
       "\"license\": \"$licence\""),
     "META-INF/neoforge.mods.toml" to listOf("modId = \"$id\"", "displayName = \"$title\"", "version = \"$release_\"",
       "license = \"$licence\""),
+    "META-INF/mods.toml" to listOf("modId = \"$id\"", "displayName = \"$title\"", "version = \"$release_\"",
+      "license = \"$licence\""),
     "plugin.yml" to listOf("name: $title\n", "version: '$release_'"),
+    "bungee.yml" to listOf("name: $title\n", "version: '$release_'"),
     "velocity-plugin.json" to listOf("\"id\": \"$id\"", "\"name\": \"$title\"", "\"version\": \"$release_\""),
   )
   inputs.property("values", values)
@@ -165,8 +179,8 @@ val checkBundles = tasks.register("checkBundles") {
           values.getValue(descriptor.name).filterNot { it in text }
             .forEach { problems += "$name: ${descriptor.name} does not say $it" }
           val named = Regex("org\\.empirecommunity[\\w.]+").findAll(text).map { it.value.replace('.', '/') + ".class" }.toList()
-          // NeoForge finds its entry by annotation; the others must name one.
-          if (named.isEmpty() && !descriptor.name.endsWith("neoforge.mods.toml")) {
+          // Forge and NeoForge find their entry by annotation; the others must name one.
+          if (named.isEmpty() && !descriptor.name.endsWith("mods.toml")) {
             problems += "$name: ${descriptor.name} names no entry class"
           }
           named.filter { zip.getEntry(it) == null }

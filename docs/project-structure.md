@@ -32,7 +32,16 @@ Needed from the first build file, before anything is published:
 - Each dependency group comes from one declared repository. No `mavenLocal`.
 - Actions pinned by full commit SHA, with `contents: read`. Runs that start a game have no secrets.
 - The same commit gives the same files, byte by byte.
+- One exception to "no `SNAPSHOT`", decided by the owner in issue #19: `io.papermc.paper:paper-api` of 1.x and
+  `com.velocitypowered:velocity-brigadier`, which are published no other way. Always one exact timestamped build, with its
+  SHA-256, from `repo.papermc.io` only, to compile and never inside a published file.
 - File name: `empirecraft-<version>-java<17, 21, 25 or 8>.jar`.
+
+- `testing/servers.py` starts each server of box A4 with the built files, from downloads pinned by SHA-256
+  (`testing/downloads.json`). Running it accepts the [Minecraft EULA](https://aka.ms/MinecraftEULA) for the test servers.
+  BungeeCord and BuildTools publish only their latest build, so their pins need updating when a new one comes out; their
+  CI jobs are apart and must not be required. BuildTools itself is pinned, not the sources that it fetches.
+  A release tag does not start servers again.
 
 ## Versions and releases
 
@@ -41,6 +50,8 @@ Needed from the first build file, before anything is published:
 - `1.0.0-beta.1` is the first file useful on a real server: Fabric 1.20.1, server side. A file that only starts is not a release.
 - **Changelog:** each pull request adds its lines under Unreleased. A release pull request, made by the maintainers, moves them
   to `## [<version>] - <date>` and sets the version.
+- **Before the tag:** on that commit of `main`, the `client` job and the `servers` jobs with `rolling: false` must be
+  green. The release workflow does not run them again and does not check them.
 - **Tag:** the maintainers tag the merge commit of that pull request `v<version>`, with the owner's OK each time.
   The release workflow refuses a tag that differs from `gradle.properties`, has no changelog section or is not on `main`.
 - **What it publishes:** a GitHub Release with the files, their SHA-256 sums and the changelog section as its text, marked as

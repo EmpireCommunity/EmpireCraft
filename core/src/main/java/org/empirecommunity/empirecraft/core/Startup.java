@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 /** Finds where the file is running, picks the adapter and starts once. It knows no platform class. */
 public final class Startup {
-  /** A system property, because the mod and the plugin copies of a hybrid do not share classes. */
+  /** A system property, because the mod and the plugin copies of a hybrid may not share classes. */
   static final String STARTED = "empirecraft.started";
 
   /** Written by the build in each file: its Java, its version and its adapters. */
