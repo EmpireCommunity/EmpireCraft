@@ -48,3 +48,4 @@ Needed from the first build file, before anything is published:
   release page: GitHub asks for a login to download a package, even a public one.
 - Building and publishing are separate jobs, and the published files carry an attestation.
 - A published version is final. Its tag is never moved, deleted or reused: a mistake is fixed in the next version.
+- If the run stops halfway, only "Re-run failed jobs" within 7 days. If that does not solve it, release the next version.
