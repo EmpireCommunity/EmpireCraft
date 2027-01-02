@@ -257,7 +257,7 @@ def check(target, version, lines, ready_seen, code, crashes=()):
     if len(again) != copies:
         problems.append(f"{len(again)} 'already started' lines, expected {copies}")
     problems += [line for line in ours if re.search(r"at org\.empirecommunity\.|does not support|could not start"
-                 r"|Exception|\bERROR\b|\bSEVERE\b", line) and not (not target.adapter and line in warned)]
+                 r"|Exception|Error\b|\bERROR\b|\bSEVERE\b", line) and not (not target.adapter and line in warned)]
     if target.adapter:
         problems += warned
     return problems
