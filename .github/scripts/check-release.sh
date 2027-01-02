@@ -23,7 +23,10 @@ notes=$(awk -v head="## [$version] - " '
 # Headings and link definitions alone say nothing.
 grep -qv -e '^[[:space:]]*$' -e '^#' -e '^\[[^]]*]:' <<<"$notes" || die "the CHANGELOG.md section of $version is empty"
 
+# First parents only: what main itself pointed at, not a commit inside a merged branch.
 # The full name: a tag or branch called origin/main would win over the short one.
-git merge-base --is-ancestor HEAD refs/remotes/origin/main || die "commit $(git rev-parse HEAD) is not in origin/main"
+line=$(git rev-list --first-parent refs/remotes/origin/main) || die "cannot read origin/main"
+head=$(git rev-parse HEAD)
+grep -qxF "$head" <<<"$line" || die "commit $head is not in the first-parent line of origin/main"
 
 printf '%s\n' "$notes"

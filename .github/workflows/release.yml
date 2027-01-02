@@ -51,6 +51,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      sums: ${{ steps.compare.outputs.sums }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,9 +68,11 @@ jobs:
           name: jars
           path: ${{ runner.temp }}/checked
       - name: These are the files that were checked
+        id: compare
         run: |
           (cd "$RUNNER_TEMP/checked" && sha256sum -- *.jar) > "$RUNNER_TEMP/checked.sums"
           (cd bundle/build/libs && sha256sum -- *.jar) | diff "$RUNNER_TEMP/checked.sums" -
+          { echo 'sums<<END'; cat "$RUNNER_TEMP/checked.sums"; echo END; } >> "$GITHUB_OUTPUT"
       # -x: nothing is built again, so what goes up is what was compared.
       - name: Publish the package
         env:
@@ -96,7 +100,14 @@ jobs:
         with:
           name: notes
           path: notes
-      - run: cd jars && sha256sum -- *.jar > SHA256SUMS
+      # A changed, extra or missing file stops here. SHA256SUMS is what the package job compared.
+      - name: These are the files that the package job compared
+        env:
+          SUMS: ${{ needs.package.outputs.sums }}
+        run: |
+          printf '%s\n' "$SUMS" > "$RUNNER_TEMP/compared.sums"
+          (cd jars && sha256sum -- *) | diff "$RUNNER_TEMP/compared.sums" -
+          cp "$RUNNER_TEMP/compared.sums" jars/SHA256SUMS
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: jars/*.jar
@@ -108,5 +119,11 @@ jobs:
         run: |
           prerelease=()
           if [[ $TAG == *-* ]]; then prerelease=(--prerelease); fi
+          # The tag may have moved while the run waited for approval. "tags/" keeps a branch of that name out.
+          sha=$(gh api "repos/$GH_REPO/commits/tags/$TAG" --jq .sha)
+          if [[ $sha != "$GITHUB_SHA" ]]; then
+            echo "release refused: tag $TAG now points at $sha, this run checked $GITHUB_SHA" >&2
+            exit 1
+          fi
           gh release create "$TAG" jars/*.jar jars/SHA256SUMS \
             --verify-tag --title "$TAG" --notes-file notes/notes.md "${prerelease[@]}"

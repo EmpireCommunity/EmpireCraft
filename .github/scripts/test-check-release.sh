@@ -58,4 +58,15 @@ refuses v1.0.0 'is empty'
 
 repo 1.0.0 "$final"
 git commit -qm unreviewed --allow-empty
-refuses v1.0.0 'is not in origin/main'
+refuses v1.0.0 'is not in the first-parent line'
+
+repo 1.0.0 "$final"
+git checkout -qb branch
+git commit -qm middle --allow-empty
+git commit -qm tip --allow-empty
+git checkout -q -
+git merge -q --no-ff -m merge branch
+git update-ref refs/remotes/origin/main HEAD
+passes v1.0.0 $'\n### Added\n\n- Final.'
+git checkout -q branch~1
+refuses v1.0.0 'is not in the first-parent line'
