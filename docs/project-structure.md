@@ -41,8 +41,8 @@ Needed from the first build file, before anything is published:
 - `1.0.0-beta.1` is the first file useful on a real server: Fabric 1.20.1, server side. A file that only starts is not a release.
 - **Changelog:** each pull request adds its lines under Unreleased. A release pull request, made by the maintainers, moves them
   to `## [<version>] - <date>` and sets the version.
-- **Tag:** after that merge the maintainers tag it `v<version>`, with the owner's OK each time. The release workflow refuses a
-  tag that differs from `gradle.properties`, has no changelog section or is not on `main`.
+- **Tag:** the maintainers tag the merge commit of that pull request `v<version>`, with the owner's OK each time.
+  The release workflow refuses a tag that differs from `gradle.properties`, has no changelog section or is not on `main`.
 - **What it publishes:** a GitHub Release with the files, their SHA-256 sums and the changelog section as its text, marked as
   pre-release for a beta; and the same files as a Maven package in GitHub Packages. Nowhere else for now. Servers use the
   release page: GitHub asks for a login to download a package, even a public one.
