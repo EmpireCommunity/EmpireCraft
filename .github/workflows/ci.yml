@@ -74,7 +74,7 @@ jobs:
 
   # Box A4: the built files in real servers. Running them accepts the Minecraft EULA for these test servers.
   # These jobs run code of third parties, so they get no secret.
-  # A release runs the checks above only: no third-party server runs in the run that publishes, and main already did this.
+  # A release runs the checks above only: no third-party server runs in the run that publishes. Whoever tags checks these jobs on main (docs/project-structure.md).
   servers:
     if: github.ref_type != 'tag'
     needs: build
