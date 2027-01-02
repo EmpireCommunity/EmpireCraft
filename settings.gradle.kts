@@ -18,4 +18,5 @@ pluginManagement {
 
 rootProject.name = "empirecraft"
 
-include("bundle", "core", "adapters:fabric-1.20.1", "adapters:neoforge-1.21.1", "adapters:paper-26.1", "adapters:velocity-4")
+include("bundle", "core", "adapters:fabric-1.20.1", "adapters:neoforge-1.21.1", "adapters:paper-26.1", "adapters:velocity-4",
+  "families:fabric", "families:neoforge", "families:bukkit", "families:velocity")

@@ -21,6 +21,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
+- Each file finds its platform and versions, loads only the adapter made for them, starts once and says when a version is
+  not supported.
 - Release workflow: a `v*` tag that matches the version, the changelog and `main` publishes the files, their SHA-256 sums, an
   attestation and a Maven package.
 - One `.jar` per Java version (17, 21, 25), checked for unexpected files and for classes newer than its Java.

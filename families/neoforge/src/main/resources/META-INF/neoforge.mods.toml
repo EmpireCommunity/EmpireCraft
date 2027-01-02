@@ -6,8 +6,3 @@ license = "${modLicense}"
 modId = "${modId}"
 version = "${version}"
 displayName = "${modName}"
-
-[[dependencies.${modId}]]
-modId = "minecraft"
-type = "required"
-versionRange = "[1.21.1]"

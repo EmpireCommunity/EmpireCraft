@@ -1,6 +1,0 @@
-{
-  "id": "${modId}",
-  "name": "${modName}",
-  "version": "${version}",
-  "main": "org.empirecommunity.empirecraft.adapter.velocity.v4.VelocityEntry"
-}

@@ -35,7 +35,7 @@ os arquivos, o pacote e a lista do que mudou ([como](docs/project-structure.md#v
 > O núcleo, a partir do Java 17 e sem nenhuma classe do Minecraft, usado por todas as plataformas. Nesta etapa cada adaptador faz só
 > o mínimo para provar que o núcleo inicia ali.
 * [x] **A1** Projeto que compila: núcleo, um módulo por adaptador, testes e CI
-* [ ] **A2** Um `.jar` por versão do Java (17, 21 e 25), cada um com todas as suas plataformas, sem ferramenta que coloque código de outra licença dentro dele
+* [x] **A2** Um `.jar` por versão do Java (17, 21 e 25), cada um com todas as suas plataformas, sem ferramenta que coloque código de outra licença dentro dele
 * [ ] **A3** Detecção de loader, servidor e versão, com uma única inicialização, inclusive em servidor híbrido
 * [ ] **A4** Prova de que os arquivos iniciam em uma plataforma de cada família, da `1.20.1` à `26.4.1`
 * [ ] **A5** Configuração, idiomas (pt-BR e inglês) e log sem dado sensível

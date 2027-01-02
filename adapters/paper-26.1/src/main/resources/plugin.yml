@@ -1,4 +1,0 @@
-name: ${modName}
-version: '${version}'
-main: org.empirecommunity.empirecraft.adapter.paper.v26_1.PaperEntry
-api-version: '26.1'
