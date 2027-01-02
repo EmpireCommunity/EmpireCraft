@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_call: # release.yml runs these same checks on a tag
 
 permissions:
   contents: read
@@ -25,6 +26,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: The release check refuses what it must
+        if: runner.os == 'Linux'
+        run: bash .github/scripts/test-check-release.sh
       - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -45,6 +49,14 @@ jobs:
         run: |
           d="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/neoformruntime/artifacts"
           test -d "$d" && test -z "$(find "$d" -mindepth 1 -type d)"
+      # For release.yml: the files these checks passed.
+      - if: runner.os == 'Linux' && github.ref_type == 'tag'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jars
+          path: bundle/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 7
 
   same-files:
     needs: build
